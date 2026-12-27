@@ -1,0 +1,114 @@
+{
+ "/": [
+  "home",
+  "Вывоз мусора и грузоперевозки в Караганде"
+ ],
+ "/vyvoz-musora/": [
+  "vyvoz-musora",
+  "Вывоз мусора в Караганде"
+ ],
+ "/gruzoperevozki/": [
+  "gruzoperevozki",
+  "Грузоперевозки в Караганде"
+ ],
+ "/vyvoz-musora/stroitelnyj-musor/": [
+  "vyvoz-musora-stroitelnyj-musor",
+  "Строительный мусор"
+ ],
+ "/vyvoz-musora/vyvoz-mebeli/": [
+  "vyvoz-musora-vyvoz-mebeli",
+  "Старая мебель"
+ ],
+ "/vyvoz-musora/vyvoz-hlama/": [
+  "vyvoz-musora-vyvoz-hlama",
+  "Хлам из квартиры и гаража"
+ ],
+ "/vyvoz-musora/sadovyj-musor/": [
+  "vyvoz-musora-sadovyj-musor",
+  "Ветки и садовый мусор"
+ ],
+ "/vyvoz-musora/demontazh/": [
+  "vyvoz-musora-demontazh",
+  "Демонтаж с вывозом"
+ ],
+ "/vyvoz-musora/vyvoz-tehniki/": [
+  "vyvoz-musora-vyvoz-tehniki",
+  "Старая бытовая техника"
+ ],
+ "/gruzoperevozki/gazel/": [
+  "gruzoperevozki-gazel",
+  "Газель с грузчиками"
+ ],
+ "/gruzoperevozki/pereezd/": [
+  "gruzoperevozki-pereezd",
+  "Квартирный переезд"
+ ],
+ "/gruzoperevozki/ofisnyj-pereezd/": [
+  "gruzoperevozki-ofisnyj-pereezd",
+  "Офисный переезд"
+ ],
+ "/gruzoperevozki/perevozka-mebeli/": [
+  "gruzoperevozki-perevozka-mebeli",
+  "Перевозка мебели и техники"
+ ],
+ "/gruzoperevozki/gruzchiki/": [
+  "gruzoperevozki-gruzchiki",
+  "Грузчики"
+ ],
+ "/mezhgorod/": [
+  "mezhgorod",
+  "Межгород по Казахстану"
+ ],
+ "/mezhgorod/karaganda-astana/": [
+  "mezhgorod-karaganda-astana",
+  "Караганда — Астана"
+ ],
+ "/mezhgorod/karaganda-almaty/": [
+  "mezhgorod-karaganda-almaty",
+  "Караганда — Алматы"
+ ],
+ "/mezhgorod/karaganda-temirtau/": [
+  "mezhgorod-karaganda-temirtau",
+  "Караганда — Темиртау"
+ ],
+ "/mezhgorod/karaganda-balkhash/": [
+  "mezhgorod-karaganda-balkhash",
+  "Караганда — Балхаш"
+ ],
+ "/mezhgorod/karaganda-zhezkazgan/": [
+  "mezhgorod-karaganda-zhezkazgan",
+  "Караганда — Жезказган"
+ ],
+ "/mezhgorod/karaganda-pavlodar/": [
+  "mezhgorod-karaganda-pavlodar",
+  "Караганда — Павлодар"
+ ],
+ "/mezhgorod/karaganda-shymkent/": [
+  "mezhgorod-karaganda-shymkent",
+  "Караганда — Шымкент"
+ ],
+ "/mezhgorod/karaganda-ust-kamenogorsk/": [
+  "mezhgorod-karaganda-ust-kamenogorsk",
+  "Караганда — Усть-Каменогорск"
+ ],
+ "/rajony/": [
+  "rajony",
+  "Районы"
+ ],
+ "/voprosy/": [
+  "voprosy",
+  "Вопросы"
+ ],
+ "/kontakty/": [
+  "kontakty",
+  "Контакты"
+ ],
+ "/politika/": [
+  "politika",
+  "Политика конфиденциальности"
+ ],
+ "/prilozhenie/": [
+  "prilozhenie",
+  "Приложение"
+ ]
+}
