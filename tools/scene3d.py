@@ -343,11 +343,11 @@ elif WHAT == "karta":   # плита Казахстана с дорогами и
     prism0 = lambda ring, z0, z1, m, bv: g.put(mesh([(x, y, z0) for x, y in ring] + [(x, y, z1) for x, y in ring], [tuple(range(len(ring))), tuple(range(2*len(ring)-1, len(ring)-1, -1))] + [(i, (i+1) % len(ring), (i+1) % len(ring) + len(ring), i + len(ring)) for i in range(len(ring))], m, bevel=bv))
     prism0(D["ring"], -.32, -.1, "soil", 0); prism0(D["ring"], -.1, 0, "curb", 0); prism0(D["ring"], 0, .035, "steppe", 0)
     for r in D["roads"]:
-        tube(g, [(x, y, .036) for x, y in r], .035, "orange2")
+        tube(g, [(x, y, .036) for x, y in r], .028, "orange2")
     x, y = D["home"]; cyl(g, x, y, .05, .15, .05, "orange2"); cyl(g, x, y, .075, .075, .06, "line")
     for n, (x, y) in D["cities"].items():
         if n == "temirtau": continue
-        cyl(g, x, y, .05, .085, .05, "line"); cyl(g, x, y, .06, .045, .06, "dark")
+        cyl(g, x, y, .05, .07, .05, "line"); cyl(g, x, y, .06, .036, .06, "dark")
     render("karta")
 elif WHAT.startswith("svc:"):
     k = WHAT[4:]; sc_, ct, f = SVC[k]; camera(sc_, ct, 1.25); f(); catcher(0, 0); render("svc-" + k)

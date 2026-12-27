@@ -67,9 +67,25 @@
   "mezhgorod-karaganda-almaty",
   "Караганда — Алматы"
  ],
+ "/mezhgorod/karaganda-shymkent/": [
+  "mezhgorod-karaganda-shymkent",
+  "Караганда — Шымкент"
+ ],
  "/mezhgorod/karaganda-temirtau/": [
   "mezhgorod-karaganda-temirtau",
   "Караганда — Темиртау"
+ ],
+ "/mezhgorod/karaganda-aktau/": [
+  "mezhgorod-karaganda-aktau",
+  "Караганда — Актау"
+ ],
+ "/mezhgorod/karaganda-aktobe/": [
+  "mezhgorod-karaganda-aktobe",
+  "Караганда — Актобе"
+ ],
+ "/mezhgorod/karaganda-atyrau/": [
+  "mezhgorod-karaganda-atyrau",
+  "Караганда — Атырау"
  ],
  "/mezhgorod/karaganda-balkhash/": [
   "mezhgorod-karaganda-balkhash",
@@ -79,13 +95,45 @@
   "mezhgorod-karaganda-zhezkazgan",
   "Караганда — Жезказган"
  ],
+ "/mezhgorod/karaganda-kokshetau/": [
+  "mezhgorod-karaganda-kokshetau",
+  "Караганда — Кокшетау"
+ ],
+ "/mezhgorod/karaganda-kostanay/": [
+  "mezhgorod-karaganda-kostanay",
+  "Караганда — Костанай"
+ ],
+ "/mezhgorod/karaganda-kyzylorda/": [
+  "mezhgorod-karaganda-kyzylorda",
+  "Караганда — Кызылорда"
+ ],
  "/mezhgorod/karaganda-pavlodar/": [
   "mezhgorod-karaganda-pavlodar",
   "Караганда — Павлодар"
  ],
- "/mezhgorod/karaganda-shymkent/": [
-  "mezhgorod-karaganda-shymkent",
-  "Караганда — Шымкент"
+ "/mezhgorod/karaganda-petropavlovsk/": [
+  "mezhgorod-karaganda-petropavlovsk",
+  "Караганда — Петропавловск"
+ ],
+ "/mezhgorod/karaganda-semey/": [
+  "mezhgorod-karaganda-semey",
+  "Караганда — Семей"
+ ],
+ "/mezhgorod/karaganda-taldykorgan/": [
+  "mezhgorod-karaganda-taldykorgan",
+  "Караганда — Талдыкорган"
+ ],
+ "/mezhgorod/karaganda-taraz/": [
+  "mezhgorod-karaganda-taraz",
+  "Караганда — Тараз"
+ ],
+ "/mezhgorod/karaganda-turkestan/": [
+  "mezhgorod-karaganda-turkestan",
+  "Караганда — Туркестан"
+ ],
+ "/mezhgorod/karaganda-uralsk/": [
+  "mezhgorod-karaganda-uralsk",
+  "Караганда — Уральск"
  ],
  "/mezhgorod/karaganda-ust-kamenogorsk/": [
   "mezhgorod-karaganda-ust-kamenogorsk",

@@ -205,12 +205,13 @@ def why():
 def steps():
     return '<ol class="st">' + "".join(f'<li><b>{t}</b><p>{d}</p></li>' for t, d in STEPS) + "</ol>"
 
-MP = {"astana": "ml", "pavlodar": "", "ust-kamenogorsk": "mt", "balkhash": "", "almaty": "", "zhezkazgan": "ml", "shymkent": "ml", "temirtau": "mt"}
+MP = {"astana": "", "pavlodar": "", "ust-kamenogorsk": "mb", "balkhash": "", "almaty": "", "zhezkazgan": "ml", "shymkent": "mb", "kokshetau": "", "petropavlovsk": "", "kostanay": "ml", "aktobe": "mt", "uralsk": "mt", "atyrau": "ml", "aktau": "ml", "kyzylorda": "ml", "turkestan": "ml", "taraz": "mt", "taldykorgan": "", "semey": "mt"}
+MEZH_SUB = "Возим по всему Казахстану. На карте крупные города, в остальные города и посёлки тоже поедем."
 def karta(exclude=None):
     """3D-карта с дорогами из Караганды: подписи городов ведут на страницы направлений."""
     p = KARTA["pos"]
     a = "".join(f'<a class="{MP[s]}" href="/mezhgorod/karaganda-{s}/" style="--x:{p[s][0]}%;--y:{p[s][1]}%">{n}</a>' for s, n, _ in ROUTES if s != "temirtau")
-    im = img3("karta", SCENE["karta"], "Карта Казахстана с дорогами из Караганды в Астану, Павлодар, Усть-Каменогорск, Балхаш, Алматы, Жезказган и Шымкент", "(min-width: 1800px) 1700px, 94vw", (2000, round(2000 / KARTA["asp"])))
+    im = img3("karta", SCENE["karta"], "Карта Казахстана с дорогами из Караганды в крупные города, от Актау до Усть-Каменогорска", "(min-width: 1800px) 1700px, 94vw", (2000, round(2000 / KARTA["asp"])))
     return f'<div class="mp" style="--asp:{KARTA["asp"]}">{im}<b style="--x:{p["karaganda"][0]}%;--y:{p["karaganda"][1]}%">Караганда</b>{a}</div>' + routes(exclude, " rt-m")
 def routes(exclude=None, cls=""):
     li = "".join(f'<li><a href="/mezhgorod/karaganda-{s}/">{n}{ic("arrow")}</a></li>' for s, n, _ in ROUTES if s != exclude)
@@ -254,7 +255,7 @@ def build_home():
 {both()}
 {wide("hero", f"Грузовик с вещами во дворе жилого дома {CITY_IN}")}
 {sec("Соберите заявку", builder(), "Адрес, этаж и дата уйдут в WhatsApp одним сообщением. Ответим с ценой.", "sp sec-l", hid="zayavka")}
-{sec("Межгород из Караганды", karta(), "Переезды и грузы в любую сторону. Нажмите на город.", "sec-m", link=("Подробнее о межгороде", "/mezhgorod/"))}
+{sec("Межгород из Караганды", karta(), MEZH_SUB, "sec-m", link=("Подробнее о межгороде", "/mezhgorod/"))}
 {sec("Где работаем", areas(), "", "sp sec-d", link=("Подробнее о районах", "/rajony/"))}
 {sec("Как работаем", steps(), "От звонка до чистого подъезда.", "sp")}
 {sec("Вопросы", faq_html(FAQ[:6]), "", "sp sec-w", link=("Все вопросы", "/voprosy/"))}
@@ -294,17 +295,17 @@ def build_mezhgorod():
     s = MEZHGOROD
     fq = s["faq"] + FAQ[1:2] + FAQ[3:4]
     body = f"""{ph(s["name"], s["text"], "mezhgorod", s["name"])}
-{sec("Направления", karta(), "Выберите город, чтобы узнать подробнее.", "sec-m")}{sec("Что делаем", with_photo(ck(s["points"]), "mezhgorod", s["name"]), "", "sp sec-w")}
+{sec("Направления", karta(), MEZH_SUB, "sec-m")}{sec("Что делаем", with_photo(ck(s["points"]), "mezhgorod", s["name"]), "", "sp sec-w")}
 {sec("Соберите заявку", builder("mezh"), "Укажите города и дату, ответим с ценой.", "sp sec-l")}{sec("Как работаем", steps(), "", "sp")}{sec("Вопросы", faq_html(fq), "", "sp sec-w")}{band()}"""
     write("/mezhgorod/", page("/mezhgorod/", f"Грузоперевозки из Караганды по Казахстану — межгород — {BRAND}",
-                              f"Междугородние грузоперевозки и переезды из Караганды в Астану, Алматы, Темиртау, Балхаш, Жезказган, Павлодар, Шымкент и обратно. Тел. {PHONE_LOCAL}.",
+                              f"Междугородние грузоперевозки и переезды из Караганды во все города Казахстана: Астана, Алматы, Шымкент, Актобе, Костанай, Павлодар, Атырау, Актау и обратно. Тел. {PHONE_LOCAL}.",
                               body, "/mezhgorod/", [ld_svc(s["name"], s["text"], "/mezhgorod/", "Междугородние грузоперевозки"), ld_faq(fq)], crumbs=[("/mezhgorod/", "Межгород")], og_title="Межгород по Казахстану"))
     for slug, name, to in ROUTES:
         url = f"/mezhgorod/karaganda-{slug}/"
         h1 = f"Грузоперевозки Караганда — {name}"
         lead = f"Переезды и доставка груза из Караганды {to} и обратно: мебель, техника, коробки и стройматериалы, отдельная машина и грузчики."
         fq = [(f"Возите из Караганды {to} и обратно?", f"Да, в обе стороны. Назовите адреса, объём и дату, подскажем стоимость."),
-              ("Можно отправить немного вещей?", "Да. Опишите груз, подскажем, как перевезти выгоднее.")] + FAQ[1:2]
+              ("Можно отправить немного вещей?", "Да. Опишите груз, подскажем, как перевезти выгоднее.")] + ([("Каким путём едете?", f"Обычно через {VIA[slug]}. Точный маршрут зависит от погоды, дороги и попутных адресов.")] if slug in VIA else []) + FAQ[1:2]
         body = f"""{ph(h1, lead, "mezhgorod", h1, "t-g")}
 {sec("Что перевозим", ck(["Квартирные и офисные переезды", "Мебель и бытовая техника", "Коробки и личные вещи", "Стройматериалы и оборудование", "Упаковка и крепление для дальней дороги", "Грузчики на погрузке и выгрузке"]), "", "sp")}
 {sec("Соберите заявку", builder("mezh"), "Укажите адреса и дату, ответим с ценой.", "sp sec-l")}{sec("Вопросы", faq_html(fq), "", "sp")}{sec("Другие направления", routes(slug), "", "sec-w")}{band()}"""
@@ -314,7 +315,7 @@ def build_mezhgorod():
 
 def build_misc():
     body = f"""{ph(f"Вывоз мусора и грузоперевозки по районам {CITY_GEN}", "Работаем по всей Караганде, в пригородах и городах области.")}
-{sec("Где работаем", areas(), "", "sp")}{both()}{sec("Межгород из Караганды", karta(), "Нажмите на город.", "sec-m")}{band()}"""
+{sec("Где работаем", areas(), "", "sp")}{both()}{sec("Межгород из Караганды", karta(), MEZH_SUB, "sec-m")}{band()}"""
     write("/rajony/", page("/rajony/", f"Районы: вывоз мусора и грузоперевозки {CITY_IN} и области — {BRAND}",
                            f"Вывоз мусора и грузоперевозки во всех районах Караганды: {', '.join(AREAS[:5])}, а также {', '.join(SUBURBS)}. Тел. {PHONE_LOCAL}.", body, "/rajony/", crumbs=[("/rajony/", "Районы")], og_title="Районы"))
     body = f"""{ph("Вопросы и ответы", "Как заказать вывоз мусора или машину, от чего зависит цена и куда мы вывозим мусор.")}

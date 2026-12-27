@@ -15,8 +15,12 @@ for p in (g['arcs'] if g['type']=='MultiPolygon' else [g['arcs']]):
 ring=max(rings,key=len)
 K=.30; P=lambda lo,la: ((lo-67)*math.cos(math.radians(48))*K,(la-48)*K)
 if ring[0]==ring[-1]: ring=ring[:-1]
-C={"karaganda":(73.09,49.80),"astana":(71.45,51.17),"temirtau":(72.96,50.06),"balkhash":(74.98,46.85),"almaty":(76.9,43.25),"zhezkazgan":(67.71,47.80),"pavlodar":(76.95,52.29),"shymkent":(69.6,42.33),"ust-kamenogorsk":(82.61,49.95)}
-R=[["karaganda","temirtau","astana"],["karaganda",(73.4,48.8),(74.0,47.7),"balkhash",(74.0,45.6),(74.6,44.3),"almaty"],["karaganda",(71.6,48.9),(69.8,48.0),"zhezkazgan"],["karaganda",(74.8,50.3),(75.7,50.8),"pavlodar"],["karaganda",(75.5,49.4),(78.3,49.6),(80.2,50.35),"ust-kamenogorsk"],[(74.0,45.6),(73.6,43.6),(71.4,42.9),"shymkent"]]
+C={"karaganda":(73.09,49.80),"astana":(71.45,51.17),"temirtau":(72.96,50.06),"balkhash":(74.98,46.85),"almaty":(76.9,43.25),"zhezkazgan":(67.71,47.80),"pavlodar":(76.95,52.29),"shymkent":(69.6,42.33),"ust-kamenogorsk":(82.61,49.95),
+ "kokshetau":(69.39,53.28),"petropavlovsk":(69.15,54.87),"kostanay":(63.63,53.21),"aktobe":(57.17,50.28),"uralsk":(51.37,51.23),"atyrau":(51.92,47.10),"aktau":(51.17,43.65),
+ "kyzylorda":(65.51,44.85),"turkestan":(68.25,43.30),"taraz":(71.37,42.90),"taldykorgan":(78.37,45.02),"semey":(80.25,50.41)}
+R=[["karaganda","temirtau","astana"],["karaganda",(73.4,48.8),(74.0,47.7),"balkhash",(74.0,45.6),(74.6,44.3),"almaty"],["karaganda",(71.6,48.9),(69.8,48.0),"zhezkazgan"],["karaganda",(74.8,50.3),(75.7,50.8),"pavlodar"],["karaganda",(75.5,49.4),(78.3,49.6),"semey","ust-kamenogorsk"],[(74.0,45.6),(73.6,43.6),"taraz","shymkent"],
+ ["astana",(70.2,52.3),"kokshetau","petropavlovsk"],["astana",(68.4,51.8),(66.2,52.2),"kostanay",(63.4,51.7),(61.6,50.1),(59.3,49.8),"aktobe",(54.3,50.65),"uralsk"],["aktobe",(56.6,48.9),(54.6,47.7),"atyrau"],[(54.6,47.7),(55.1,45.6),(53.2,44.2),"aktau"],
+ ["zhezkazgan",(66.6,46.3),"kyzylorda","turkestan","shymkent"],["almaty",(77.4,44.1),"taldykorgan"]]
 def sm(p):
     p=[P(*(C[q] if isinstance(q,str) else q)) for q in p]; q=[p[0]]+p+[p[-1]]; o=[]
     for i in range(1,len(q)-2):
