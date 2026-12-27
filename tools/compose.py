@@ -14,9 +14,11 @@ def fade(im, m):   # тень плавно сходит на нет у краё�
     a = Image.new("L", (w, 1)); a.putdata(r(w)); b = Image.new("L", (1, h)); b.putdata(r(h))
     im = im.copy(); im.putalpha(ImageChops.multiply(im.getchannel("A"), ImageChops.multiply(a.resize((w, h)), b.resize((w, h))))); return im
 info = {"svc": {}}
-for k in ("bort", "plat"):
+for k in ("tent", "bort"):
     im = Image.open(F / f"dvor-{k}.png").convert("RGBA"); W, H = im.size
     info["asp"] = round(W / H, 4); info["size"] = [W, H]; info["dvor-" + k] = save(im, "dvor-" + k, (900, 1400, 2000), 82)
-for f in sorted(F.glob("svc-*.png")): n = f.stem[4:]; info["svc"][n] = save(fade(Image.open(f).convert("RGBA"), 60), "u-" + n, (440, 720, 1100))
+for f in sorted(F.glob("svc-*.png")):
+    if f.stem == "svc-plat": continue
+    n = f.stem[4:]; info["svc"][n] = save(fade(Image.open(f).convert("RGBA"), 60), "u-" + n, (440, 720, 1100))
 if (F / "karta.png").exists(): info["karta"] = save(Image.open(F / "karta.png").convert("RGBA"), "karta", (800, 1300, 2000))
 (R / "src/scene.json").write_text(json.dumps(info, indent=0)); print("KB:", sum(f.stat().st_size for f in O.glob("*.webp")) // 1024, "dvor", [(f.name, f.stat().st_size // 1024) for f in O.glob("dvor*")])

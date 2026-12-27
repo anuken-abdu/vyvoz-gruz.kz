@@ -23,7 +23,7 @@ h1{{position:absolute;left:60px;width:640px;top:168px;font-size:{{fs}}px;line-he
 SC = json.loads((ROOT / "src/scene.json").read_text())["svc"]
 def pic(key):
     k = "mezhgorod" if key.startswith("mezhgorod") else "stroitelnyj-musor" if key == "vyvoz-musora" else re.sub("^(vyvoz-musora|gruzoperevozki)-", "", key)
-    k = {"vyvoz-tehniki": "tehnika"}.get(k, k)
+    k = {"vyvoz-tehniki": "tehnika", "gruzoviki": "mezhgorod"}.get(k, k)
     if k not in SC: k = "pereezd"
     return base64.b64encode((S3 / f"u-{k}-{SC[k][-1]}.webp").read_bytes()).decode()
 nb = lambda t: re.sub(r"(?<![А-Яа-я])([А-Яа-я]{1,3}) ", "\\1\u00a0", t).replace(" —", "\u00a0—")

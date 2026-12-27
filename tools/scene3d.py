@@ -361,7 +361,7 @@ if WHAT in ("dvor", "all"):
         for k, (f, a, b) in ITEMS.items(): f(G(*(b if full else a)))
     render(WHAT + ("-full" if len(sys.argv) > 5 else ""))
 elif WHAT == "mashina": camera(6.6, (-.75, .62), 1.5); truck(0, 0); catcher(0, 0); render("mashina")
-elif WHAT.startswith("dvor-"): camera(SCALE, CENTER, ASP); yard(); truck(TX, TY, kind=WHAT[5:]); render(WHAT)
+elif WHAT.startswith("dvor-"): camera(SCALE, CENTER, ASP); yard(); (truck(TX, TY, tarp=True) if WHAT == "dvor-tent" else truck(TX, TY, kind=WHAT[5:])); render(WHAT)
 elif WHAT == "kabina": camera(SCALE, CENTER, ASP); truck(TX, TY, only="cab"); headboard(G(TX, TY)); render("kabina")
 elif WHAT.startswith("item:"):   # -a: во дворе (машина вырезает закрытое), -b: в кузове
     k, side = WHAT[5:].split("-"); f, a, b = ITEMS[k]; camera(SCALE, CENTER, ASP)

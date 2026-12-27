@@ -53,9 +53,9 @@ def art(slug, alt, sizes, cls="", eager=False):
     return img3("u-" + slug, SCENE["svc"][slug], alt, sizes, (1100, 880), cls, eager)
 
 def yard():
-    """3D-двор с грузовиком: с бортами или без. Картинку меняет переключатель рядом."""
+    """3D-двор с грузовиком: с тентом или без. Картинку меняет переключатель рядом."""
     W, H = SCENE["size"]; sz = "(min-width: 1141px) 61vw, 100vw"
-    alt = {"bort": "Белый грузовик с оранжевыми бортами во дворе: мешки, мебель, холодильник и коробки в кузове", "plat": "Белый грузовик без бортов во дворе: доски и блоки на поддонах закреплены ремнями"}
+    alt = {"tent": "Белый грузовик с тентом во дворе: кузов закрыт сверху и со всех сторон", "bort": "Белый грузовик без тента во дворе: мешки, мебель, холодильник и коробки в открытом кузове"}
     h = "".join(img3("dvor-" + c["key"], SCENE["dvor-" + c["key"]], alt[c["key"]], sz, (W, H), "yd-c" if i else "yd-c on", i == 0).replace("<img", f'<img data-c="{c["key"]}"', 1) for i, c in enumerate(CARS))
     return f'<div class="yd" data-yd style="--asp:{SCENE["asp"]}">{h}</div>'
 def yard_ctl():
@@ -63,13 +63,13 @@ def yard_ctl():
     t = "".join(f'<div data-p="{c["key"]}"{" hidden" if i else ""}><b>{c["name"]}</b><p>{c["text"]}</p></div>' for i, c in enumerate(CARS))
     return f'''<div class="md" role="group" aria-label="Какой грузовик нужен">{b}</div><div class="cr-t" aria-live="polite">{t}</div>'''
 def cars(short=False):
-    """Сравнение грузовиков: с бортами и без."""
-    li = "".join(f'''<li>{art(c["key"], c["name"], "(min-width: 768px) 46vw, 92vw", "cr-i")}<h3>{c["name"]}</h3><dl><div><dt>Что возим</dt><dd>{c["what"]}</dd></div><div><dt>Как грузим</dt><dd>{c["load"]}</dd></div><div><dt>Как крепим</dt><dd>{c["fix"]}</dd></div></dl></li>''' for c in CARS)
-    if short: li = "".join(f'<li>{art(c["key"], c["name"], "(min-width: 768px) 26vw, 92vw", "cr-i")}<h3>{c["name"]}</h3><p>{c["what"]}</p></li>' for c in CARS)
+    """Сравнение грузовиков: с тентом и без."""
+    li = "".join(f'''<li>{art(c["art"], c["name"], "(min-width: 768px) 46vw, 92vw", "cr-i")}<h3>{c["name"]}</h3><dl><div><dt>Что возим</dt><dd>{c["what"]}</dd></div><div><dt>Как грузим</dt><dd>{c["load"]}</dd></div><div><dt>Погода</dt><dd>{c["weather"]}</dd></div></dl></li>''' for c in CARS)
+    if short: li = "".join(f'<li>{art(c["art"], c["name"], "(min-width: 768px) 26vw, 92vw", "cr-i")}<h3>{c["name"]}</h3><p>{c["what"]}</p></li>' for c in CARS)
     return f'<ul class="cr{" cr-s" if short else ""}">{li}</ul>'
 CARS_URL = "/gruzoperevozki/gruzoviki/"
 def cars_sec(link=True, cls="", short=False):
-    return sec("Грузовики с бортами и без" if link else "Чем отличаются", cars(short), "Скажите, что везём, и мы подберём машину. Можно выбрать самому.", cls, ("Подробнее о грузовиках", CARS_URL) if link else None)
+    return sec("Грузовики с тентом и без" if link else "Чем отличаются", cars(short), "Скажите, что везём, и мы подберём машину. Можно выбрать самому.", cls, ("Подробнее о грузовиках", CARS_URL) if link else None)
 
 NAV = [("/vyvoz-musora/", "Вывоз мусора"), ("/gruzoperevozki/", "Грузоперевозки"), ("/mezhgorod/", "Межгород"), ("/rajony/", "Районы"), ("/voprosy/", "Вопросы"), ("/kontakty/", "Контакты")]
 
@@ -86,7 +86,7 @@ def header(cur):
 
 def footer():
     m = "".join(f'<li><a href="{URL_OF("vyvoz-musora", s)}">{s["short"]}</a></li>' for s in MUSOR)
-    g = "".join(f'<li><a href="{URL_OF("gruzoperevozki", s)}">{s["short"]}</a></li>' for s in GRUZ) + '<li><a href="/gruzoperevozki/gruzoviki/">Грузовики с бортами и без</a></li><li><a href="/mezhgorod/">Межгород по Казахстану</a></li>'
+    g = "".join(f'<li><a href="{URL_OF("gruzoperevozki", s)}">{s["short"]}</a></li>' for s in GRUZ) + '<li><a href="/gruzoperevozki/gruzoviki/">Грузовики с тентом и без</a></li><li><a href="/mezhgorod/">Межгород по Казахстану</a></li>'
     pages = "".join(f'<li><a href="{h}">{n}</a></li>' for h, n in NAV[2:])
     return f'''<footer class="ftr"><div class="wrap">
 <div class="ftr-top"><a class="ftr-tel" href="tel:{TEL}" data-ev="call">{PHONE_LOCAL}</a><p>{HOURS + ". " if HOURS else ""}Вывоз мусора и грузоперевозки {CITY_IN}, {", ".join(SUBURBS[:3])} и по всему Казахстану.</p></div>
@@ -119,7 +119,7 @@ def ld_svc(name, desc, url, stype, area=None):
             "provider": {"@id": SITE + "/#org"}, "url": SITE + url, "areaServed": area or AREA}
 
 OG = {}
-PAGE_NAMES = {"/vyvoz-musora/": "вывоз мусора", "/gruzoperevozki/": "грузоперевозки", "/mezhgorod/": "межгород", "/gruzoperevozki/gruzoviki/": "грузовики с бортами и без", "/rajony/": "районы",
+PAGE_NAMES = {"/vyvoz-musora/": "вывоз мусора", "/gruzoperevozki/": "грузоперевозки", "/mezhgorod/": "межгород", "/gruzoperevozki/gruzoviki/": "грузовики с тентом и без", "/rajony/": "районы",
               "/voprosy/": "вопросы", "/kontakty/": "контакты", "/prilozhenie/": "приложение",
               **{URL_OF(h, s): s["short"].lower() for h, s in ALL_SVC}, **{f"/mezhgorod/karaganda-{r[0]}/": f"Караганда — {r[1]}" for r in ROUTES}}
 
@@ -290,14 +290,14 @@ def build_services():
     for s in GRUZ: svc_page("gruzoperevozki", s, GRUZ, "Грузоперевозки", "t-g", "gruz" if s["slug"] != "pereezd" else "pereezd", "Грузоперевозки")
 
 def build_cars():
-    h1 = f"Грузовик с бортами и без бортов {CITY_IN}"
-    lead = "Бортовой грузовик для мусора, мебели и переездов, открытая платформа без бортов для досок, металла, поддонов и оборудования. По городу и по всему Казахстану."
+    h1 = f"Грузовик с тентом и без тента {CITY_IN}"
+    lead = "Закрытый кузов с тентом, чтобы вещи не промокли, и открытый без тента для мусора, стройматериалов и высоких грузов. По городу и по всему Казахстану."
     fq = CARS_FAQ + FAQ[1:2] + FAQ[4:5]
-    body = f"""{ph(h1, lead, "plat", "Грузовик без бортов с досками и блоками на поддонах")}
+    body = f"""{ph(h1, lead, "mezhgorod", "Грузовик с тентом")}
 {cars_sec(False)}{sec("Соберите заявку", builder("gruz"), "Выберите грузовик и отправьте в WhatsApp, ответим с ценой.", "sp sec-l")}
 {sec("Как работаем", steps(), "", "sp")}{sec("Вопросы", faq_html(fq), "", "sp sec-w")}{sec("Другие услуги", cards(GRUZ, "gruzoperevozki", mezh=True), "", "sec-d")}{band()}"""
-    write(CARS_URL, page(CARS_URL, f"Грузовик с бортами и без {CITY_IN}: бортовой, платформа — {BRAND}", f"Аренда грузовика {CITY_IN}: бортовой для мусора, мебели и переезда, платформа без бортов для досок, труб, металла и поддонов. Цена до выезда. Тел. {PHONE_LOCAL}.",
-          body, "/gruzoperevozki/", [ld_svc(h1, lead, CARS_URL, "Грузоперевозки"), ld_faq(fq)], crumbs=[("/gruzoperevozki/", "Грузоперевозки"), (CARS_URL, "Грузовики")], og_title="Грузовики с бортами и без"))
+    write(CARS_URL, page(CARS_URL, f"Грузовик с тентом и без тента {CITY_IN} — {BRAND}", f"Грузовик с тентом {CITY_IN}: мебель, техника и коробки не промокнут. Без тента: мусор, стройматериалы, высокие грузы. Цена до выезда. Тел. {PHONE_LOCAL}.",
+          body, "/gruzoperevozki/", [ld_svc(h1, lead, CARS_URL, "Грузоперевозки"), ld_faq(fq)], crumbs=[("/gruzoperevozki/", "Грузоперевозки"), (CARS_URL, "Грузовики")], og_title="Грузовики с тентом и без"))
 
 def build_mezhgorod():
     s = MEZHGOROD
@@ -388,7 +388,7 @@ def build_meta():
           "- Работают с компаниями, ОСИ, КСК и бригадами, выставляют счёт юрлицам",
           "", "## Вывоз мусора"] + [f"- [{s['short']}]({SITE}{URL_OF('vyvoz-musora', s)}): {s['text']}" for s in MUSOR] + \
          ["", "## Грузоперевозки"] + [f"- [{s['short']}]({SITE}{URL_OF('gruzoperevozki', s)}): {s['text']}" for s in GRUZ] + [f"- [{MEZHGOROD['short']}]({SITE}/mezhgorod/): {MEZHGOROD['text']}"] + \
-         ["", f"## Грузовики", f"Подробнее: {SITE}{CARS_URL}"] + [f"- {c['name']}. Что возим: {c['what']} Как грузим: {c['load']} Как крепим: {c['fix']}" for c in CARS] + ["", "## Межгород"] + [f"- [Караганда — {n}]({SITE}/mezhgorod/karaganda-{s}/)" for s, n, _ in ROUTES] + \
+         ["", f"## Грузовики", f"Подробнее: {SITE}{CARS_URL}"] + [f"- {c['name']}. Что возим: {c['what']} Как грузим: {c['load']} Погода: {c['weather']}" for c in CARS] + ["", "## Межгород"] + [f"- [Караганда — {n}]({SITE}/mezhgorod/karaganda-{s}/)" for s, n, _ in ROUTES] + \
          ["", "## Как работают"] + [f"- {t}: {d}" for t, d in STEPS] + ["", "## Частые вопросы"] + [f"- {q} {a}" for q, a in FAQ]
     (DIST / "llms.txt").write_text("\n".join(ll) + "\n", encoding="utf-8")
     (DIST / "site.webmanifest").write_text(json.dumps({
