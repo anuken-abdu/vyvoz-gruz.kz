@@ -52,28 +52,24 @@ def img3(n, ws, alt, sizes, wh, cls="", eager=False):
 def art(slug, alt, sizes, cls="", eager=False):
     return img3("u-" + slug, SCENE["svc"][slug], alt, sizes, (1100, 880), cls, eager)
 
-# что лежит во дворе: ключ → (в режиме «вывезти», в режиме «перевезти»), порядок в кузове снизу вверх
-THINGS = {"divan": ("Старый диван", "Диван"), "shkaf": ("Старый шкаф", "Шкаф"), "holodilnik": ("Старый холодильник", "Холодильник"), "stiralka": ("Стиральная машина", "Стиральная машина"),
-          "korobki": ("Хлам в коробках", "Коробки"), "meshki": ("Мешки со строймусором", ""), "vetki": ("Ветки", "")}
-DEPTH = ["stiralka", "korobki", "shkaf", "holodilnik", "vetki", "meshki", "divan"]
-START = ("meshki", "divan")
 def yard():
-    """3D-двор: нажмите на вещь, и она окажется в кузове. Без скрипта видно машину с первыми вещами."""
-    W, H = SCENE["size"]; full = ((1141, 62), (0, 100))
-    def sz(p): return f"(min-width: 1141px) {p * .61:.1f}vw, {p:.1f}vw"
-    h = img3("dvor", SCENE["yard"], "Двор жилого дома, белый грузовик с оранжевыми бортами и вещи, которые нужно вывезти или перевезти", "(min-width: 1141px) 61vw, 100vw", (W, H), "", True)
-    st = lambda b: f"--x:{b[0]}%;--y:{b[1]}%;--w:{b[2]}%;--h:{b[3]}%"
-    wh = lambda b: (round(b[2] * W / 100), round(b[3] * H / 100))
-    for z, k in enumerate(DEPTH):
-        d = SCENE["items"][k]; on = " on" if k in START else ""
-        h += f'<button class="yd-i yd-b{on}" type="button" tabindex="-1" data-i="{k}" data-d="{d["d"][0]},{d["d"][1]}" style="{st(d["b"]["box"])};--z:{10 + z}" aria-label="Убрать из кузова: {THINGS[k][0].lower()}">{img3(k + "-b", d["b"]["ws"], "", sz(d["b"]["box"][2]), wh(d["b"]["box"]), "", None)}</button>'
-        h += f'<button class="yd-i yd-a{on}" type="button" tabindex="-1" data-i="{k}" style="{st(d["a"]["box"])}" aria-label="Погрузить: {THINGS[k][0].lower()}">{img3(k + "-a", d["a"]["ws"], "", sz(d["a"]["box"][2]), wh(d["a"]["box"]), "", None)}</button>'
-    c = SCENE["cab"]; h += f'<span class="yd-i yd-k" style="{st(c["box"])}">{img3("kabina", c["ws"], "", sz(c["box"][2]), wh(c["box"]), "", None)}</span>'
+    """3D-двор с грузовиком: с бортами или без. Картинку меняет переключатель рядом."""
+    W, H = SCENE["size"]; sz = "(min-width: 1141px) 61vw, 100vw"
+    alt = {"bort": "Белый грузовик с оранжевыми бортами во дворе: мешки, мебель, холодильник и коробки в кузове", "plat": "Белый грузовик без бортов во дворе: доски и блоки на поддонах закреплены ремнями"}
+    h = "".join(img3("dvor-" + c["key"], SCENE["dvor-" + c["key"]], alt[c["key"]], sz, (W, H), "yd-c" if i else "yd-c on", i == 0).replace("<img", f'<img data-c="{c["key"]}"', 1) for i, c in enumerate(CARS))
     return f'<div class="yd" data-yd style="--asp:{SCENE["asp"]}">{h}</div>'
 def yard_ctl():
-    ch = "".join(f'<button type="button" data-t="{k}" data-m="{E(a)}" data-g="{E(b)}" aria-pressed="{"true" if k in START else "false"}">{a}</button>' for k, (a, b) in THINGS.items())
-    return f'''<div class="md" role="group" aria-label="Что нужно"><button type="button" data-k="musor" aria-pressed="true">Вывезти</button><button type="button" data-k="gruz" aria-pressed="false">Перевезти</button></div>
-<div class="chs" role="group" aria-label="Что погрузить в машину">{ch}</div>'''
+    b = "".join(f'<button type="button" data-k="{c["key"]}" data-wa="{c["wa"]}" aria-pressed="{"false" if i else "true"}">{c["short"]}</button>' for i, c in enumerate(CARS))
+    t = "".join(f'<div data-p="{c["key"]}"{" hidden" if i else ""}><b>{c["name"]}</b><p>{c["text"]}</p></div>' for i, c in enumerate(CARS))
+    return f'''<div class="md" role="group" aria-label="Какой грузовик нужен">{b}</div><div class="cr-t" aria-live="polite">{t}</div>'''
+def cars(short=False):
+    """Сравнение грузовиков: с бортами и без."""
+    li = "".join(f'''<li>{art(c["key"], c["name"], "(min-width: 768px) 46vw, 92vw", "cr-i")}<h3>{c["name"]}</h3><dl><div><dt>Что возим</dt><dd>{c["what"]}</dd></div><div><dt>Как грузим</dt><dd>{c["load"]}</dd></div><div><dt>Как крепим</dt><dd>{c["fix"]}</dd></div></dl></li>''' for c in CARS)
+    if short: li = "".join(f'<li>{art(c["key"], c["name"], "(min-width: 768px) 26vw, 92vw", "cr-i")}<h3>{c["name"]}</h3><p>{c["what"]}</p></li>' for c in CARS)
+    return f'<ul class="cr{" cr-s" if short else ""}">{li}</ul>'
+CARS_URL = "/gruzoperevozki/gruzoviki/"
+def cars_sec(link=True, cls="", short=False):
+    return sec("Грузовики с бортами и без" if link else "Чем отличаются", cars(short), "Скажите, что везём, и мы подберём машину. Можно выбрать самому.", cls, ("Подробнее о грузовиках", CARS_URL) if link else None)
 
 NAV = [("/vyvoz-musora/", "Вывоз мусора"), ("/gruzoperevozki/", "Грузоперевозки"), ("/mezhgorod/", "Межгород"), ("/rajony/", "Районы"), ("/voprosy/", "Вопросы"), ("/kontakty/", "Контакты")]
 
@@ -90,7 +86,7 @@ def header(cur):
 
 def footer():
     m = "".join(f'<li><a href="{URL_OF("vyvoz-musora", s)}">{s["short"]}</a></li>' for s in MUSOR)
-    g = "".join(f'<li><a href="{URL_OF("gruzoperevozki", s)}">{s["short"]}</a></li>' for s in GRUZ) + '<li><a href="/mezhgorod/">Межгород по Казахстану</a></li>'
+    g = "".join(f'<li><a href="{URL_OF("gruzoperevozki", s)}">{s["short"]}</a></li>' for s in GRUZ) + '<li><a href="/gruzoperevozki/gruzoviki/">Грузовики с бортами и без</a></li><li><a href="/mezhgorod/">Межгород по Казахстану</a></li>'
     pages = "".join(f'<li><a href="{h}">{n}</a></li>' for h, n in NAV[2:])
     return f'''<footer class="ftr"><div class="wrap">
 <div class="ftr-top"><a class="ftr-tel" href="tel:{TEL}" data-ev="call">{PHONE_LOCAL}</a><p>{HOURS + ". " if HOURS else ""}Вывоз мусора и грузоперевозки {CITY_IN}, {", ".join(SUBURBS[:3])} и по всему Казахстану.</p></div>
@@ -123,7 +119,7 @@ def ld_svc(name, desc, url, stype, area=None):
             "provider": {"@id": SITE + "/#org"}, "url": SITE + url, "areaServed": area or AREA}
 
 OG = {}
-PAGE_NAMES = {"/vyvoz-musora/": "вывоз мусора", "/gruzoperevozki/": "грузоперевозки", "/mezhgorod/": "межгород", "/rajony/": "районы",
+PAGE_NAMES = {"/vyvoz-musora/": "вывоз мусора", "/gruzoperevozki/": "грузоперевозки", "/mezhgorod/": "межгород", "/gruzoperevozki/gruzoviki/": "грузовики с бортами и без", "/rajony/": "районы",
               "/voprosy/": "вопросы", "/kontakty/": "контакты", "/prilozhenie/": "приложение",
               **{URL_OF(h, s): s["short"].lower() for h, s in ALL_SVC}, **{f"/mezhgorod/karaganda-{r[0]}/": f"Караганда — {r[1]}" for r in ROUTES}}
 
@@ -191,6 +187,7 @@ def builder(kind="musor"):
     opts = [("musor", "Вывезти мусор"), ("pereezd", "Переезд"), ("gruz", "Перевезти груз"), ("mezh", "В другой город")]
     r = "".join(f'<label class="bd-o"><input type="radio" name="bdK" value="{v}"{" checked" if v == kind else ""}><span>{n}</span></label>' for v, n in opts)
     return f'''<form class="bd" data-bd novalidate><div class="bd-f"><fieldset class="bd-g"><legend>Что нужно</legend><div class="bd-r">{r}</div></fieldset>
+<fieldset class="bd-g"><legend>Грузовик</legend><div class="bd-r bd-r3"><label class="bd-o"><input type="radio" name="bdC" value="" checked><span>Подскажите сами</span></label>{"".join(f'<label class="bd-o"><input type="radio" name="bdC" value="{c["wa"]}"><span>{c["short"]}</span></label>' for c in CARS)}</div></fieldset>
 <div class="bd-row"><label class="bd-l"><span>Объём</span><select name="bdV"><option value="">Пока не знаю</option><option>Немного: до 20 мешков или пара вещей</option><option>Средне: до 1 Газели</option><option>Много: больше 1 Газели</option><option>1-комнатная квартира</option><option>2–3-комнатная квартира</option><option>Дом или офис</option></select></label>
 <label class="bd-l"><span>Этаж</span><select name="bdE"><option value="">Не выбрано</option><option>Частный дом</option><option>1</option><option>2–5</option><option>6–9</option><option>10 и выше</option></select></label>
 <label class="bd-l"><span>Лифт</span><select name="bdL"><option value="">Не важно</option><option>Есть</option><option>Нет</option></select></label></div>
@@ -247,12 +244,13 @@ def with_photo(inner, name, alt):
 def build_home():
     body = f"""<section class="hero"><div class="wrap hero-in">
 <h1>Вывоз мусора и&nbsp;грузоперевозки в&nbsp;Караганде</h1>
-<p class="hero-s">Нажмите на вещи, они поедут в кузов. Отправьте список в WhatsApp, и мы назовём цену до выезда. По городу и по всему Казахстану.</p>
+<p class="hero-s">Вывезем строительный мусор, старую мебель и хлам, перевезём квартиру, офис или груз. Пришлите фото в WhatsApp, назовём цену до выезда. По городу и по всему Казахстану.</p>
 <div class="hero-p">{yard()}</div>
 <div class="hero-c">{yard_ctl()}</div>
 <div class="hero-a"><div class="cta"><a class="btn btn-r" href="tel:{TEL}" data-ev="call" aria-label="Позвонить {PHONE_LOCAL}">{ic("phone")}<span>{PHONE_LOCAL}</span></a><a class="btn btn-w" data-send href="{WA_URL()}" target="_blank" rel="noopener" data-ev="wa">{ic("wa")}<span>Узнать цену в WhatsApp</span></a></div></div>
 </div></section>
 {both()}
+{cars_sec(short=True)}
 {wide("hero", f"Грузовик с вещами во дворе жилого дома {CITY_IN}")}
 {sec("Соберите заявку", builder(), "Адрес, этаж и дата уйдут в WhatsApp одним сообщением. Ответим с ценой.", "sp sec-l", hid="zayavka")}
 {sec("Межгород из Караганды", karta(), MEZH_SUB, "sec-m", link=("Подробнее о межгороде", "/mezhgorod/"))}
@@ -268,7 +266,7 @@ def hub(hub_slug, items, h1, lead, img, title, desc, stype, tone, kind, mezh=Fal
     url = f"/{hub_slug}/"
     lst = cards(items, hub_slug, mezh=mezh)
     body = f"""{ph(h1, lead, img, h1, tone)}
-{sec("Что вывозим" if hub_slug == "vyvoz-musora" else "Что перевозим", lst)}{sec("Соберите заявку", builder(kind), "Отправьте в WhatsApp, ответим с ценой.", "sp sec-l")}
+{sec("Что вывозим" if hub_slug == "vyvoz-musora" else "Что перевозим", lst)}{cars_sec(cls="sec-w") if mezh else ""}{sec("Соберите заявку", builder(kind), "Отправьте в WhatsApp, ответим с ценой.", "sp sec-l")}
 {sec("Как работаем", steps(), "", "sp")}{sec("Что важно", why(), "", "sp sec-d")}{sec("Вопросы", faq_html(FAQ), "", "sp")}{band()}"""
     write(url, page(url, title, desc, body, url, [ld_svc(h1, lead, url, stype), ld_faq(FAQ)], crumbs=[(url, h1.split(" в ")[0])], og_title=h1))
 
@@ -277,7 +275,7 @@ def svc_page(hub_slug, s, items, stype, tone, kind, hub_name):
     fq = s["faq"] + FAQ[1:2] + (FAQ[2:3] if hub_slug == "vyvoz-musora" else FAQ[4:5])
     pic = s["photo"] if s["slug"] not in ("ofisnyj-pereezd", "perevozka-mebeli", "gruzchiki", "gazel") else s["slug"]
     body = f"""{ph(s["name"], s["text"], art_of(s), s["name"], tone)}
-{sec("Что делаем", with_photo(ck(s["points"]), pic, s["name"]), "", "sp")}{sec("Соберите заявку", builder(kind), "Отправьте в WhatsApp, ответим с ценой.", "sp sec-l")}
+{sec("Что делаем", with_photo(ck(s["points"]), pic, s["name"]), "", "sp")}{cars_sec(cls="sec-w") if s["slug"] == "gazel" else ""}{sec("Соберите заявку", builder(kind), "Отправьте в WhatsApp, ответим с ценой.", "sp sec-l")}
 {sec("Как работаем", steps(), "", "sp")}{sec("Что сказать при звонке", call_info(), "Так быстрее назовём точную цену.", "sp sec-w")}{sec("Вопросы", faq_html(fq), "", "sp sec-w")}
 {sec("Другие услуги", cards(items, hub_slug, s["slug"], mezh=hub_slug == "gruzoperevozki"), "", "sec-d")}{band()}"""
     write(url, page(url, f'{s["name"]} — {BRAND}', f'{s["text"]} Цена до выезда. Тел. {PHONE_LOCAL}.', body, f"/{hub_slug}/",
@@ -290,6 +288,16 @@ def build_services():
         f"Грузоперевозки {CITY_IN}: Газель, переезды, грузчики — {BRAND}", f"Грузоперевозки {CITY_IN}: Газель с грузчиками, квартирный и офисный переезд, перевозка мебели и техники, межгород. Тел. {PHONE_LOCAL}.", "Грузоперевозки", "t-g", "pereezd", True)
     for s in MUSOR: svc_page("vyvoz-musora", s, MUSOR, "Вывоз мусора", "t-r", "musor", "Вывоз мусора")
     for s in GRUZ: svc_page("gruzoperevozki", s, GRUZ, "Грузоперевозки", "t-g", "gruz" if s["slug"] != "pereezd" else "pereezd", "Грузоперевозки")
+
+def build_cars():
+    h1 = f"Грузовик с бортами и без бортов {CITY_IN}"
+    lead = "Бортовой грузовик для мусора, мебели и переездов, открытая платформа без бортов для досок, металла, поддонов и оборудования. По городу и по всему Казахстану."
+    fq = CARS_FAQ + FAQ[1:2] + FAQ[4:5]
+    body = f"""{ph(h1, lead, "plat", "Грузовик без бортов с досками и блоками на поддонах")}
+{cars_sec(False)}{sec("Соберите заявку", builder("gruz"), "Выберите грузовик и отправьте в WhatsApp, ответим с ценой.", "sp sec-l")}
+{sec("Как работаем", steps(), "", "sp")}{sec("Вопросы", faq_html(fq), "", "sp sec-w")}{sec("Другие услуги", cards(GRUZ, "gruzoperevozki", mezh=True), "", "sec-d")}{band()}"""
+    write(CARS_URL, page(CARS_URL, f"Грузовик с бортами и без {CITY_IN}: бортовой, платформа — {BRAND}", f"Аренда грузовика {CITY_IN}: бортовой для мусора, мебели и переезда, платформа без бортов для досок, труб, металла и поддонов. Цена до выезда. Тел. {PHONE_LOCAL}.",
+          body, "/gruzoperevozki/", [ld_svc(h1, lead, CARS_URL, "Грузоперевозки"), ld_faq(fq)], crumbs=[("/gruzoperevozki/", "Грузоперевозки"), (CARS_URL, "Грузовики")], og_title="Грузовики с бортами и без"))
 
 def build_mezhgorod():
     s = MEZHGOROD
@@ -380,7 +388,7 @@ def build_meta():
           "- Работают с компаниями, ОСИ, КСК и бригадами, выставляют счёт юрлицам",
           "", "## Вывоз мусора"] + [f"- [{s['short']}]({SITE}{URL_OF('vyvoz-musora', s)}): {s['text']}" for s in MUSOR] + \
          ["", "## Грузоперевозки"] + [f"- [{s['short']}]({SITE}{URL_OF('gruzoperevozki', s)}): {s['text']}" for s in GRUZ] + [f"- [{MEZHGOROD['short']}]({SITE}/mezhgorod/): {MEZHGOROD['text']}"] + \
-         ["", "## Межгород"] + [f"- [Караганда — {n}]({SITE}/mezhgorod/karaganda-{s}/)" for s, n, _ in ROUTES] + \
+         ["", f"## Грузовики", f"Подробнее: {SITE}{CARS_URL}"] + [f"- {c['name']}. Что возим: {c['what']} Как грузим: {c['load']} Как крепим: {c['fix']}" for c in CARS] + ["", "## Межгород"] + [f"- [Караганда — {n}]({SITE}/mezhgorod/karaganda-{s}/)" for s, n, _ in ROUTES] + \
          ["", "## Как работают"] + [f"- {t}: {d}" for t, d in STEPS] + ["", "## Частые вопросы"] + [f"- {q} {a}" for q, a in FAQ]
     (DIST / "llms.txt").write_text("\n".join(ll) + "\n", encoding="utf-8")
     (DIST / "site.webmanifest").write_text(json.dumps({
@@ -410,7 +418,7 @@ def build_assets():
 if __name__ == "__main__":
     if DIST.exists(): shutil.rmtree(DIST)
     DIST.mkdir()
-    build_assets(); build_home(); build_services(); build_mezhgorod(); build_misc(); build_meta()
+    build_assets(); build_home(); build_services(); build_cars(); build_mezhgorod(); build_misc(); build_meta()
     import foto_tz
     (DIST / "foto").mkdir(); (DIST / "foto" / "index.html").write_text(foto_tz.render(), encoding="utf-8")
     (DIST / f"{INDEXNOW_KEY}.txt").write_text(INDEXNOW_KEY, encoding="utf-8")

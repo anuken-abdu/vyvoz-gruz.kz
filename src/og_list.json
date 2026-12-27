@@ -55,6 +55,10 @@
   "gruzoperevozki-gruzchiki",
   "Грузчики"
  ],
+ "/gruzoperevozki/gruzoviki/": [
+  "gruzoperevozki-gruzoviki",
+  "Грузовики с бортами и без"
+ ],
  "/mezhgorod/": [
   "mezhgorod",
   "Межгород по Казахстану"

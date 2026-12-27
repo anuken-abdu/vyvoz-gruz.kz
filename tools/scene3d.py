@@ -134,10 +134,18 @@ def chassis(g):
     for x in (-3.0, -2.4, -1.5, -.6): box(g, x, 0, .72, .07, 1.7, .1, "chass")
     box(g, -1.2, -.72, .4, .75, .34, .3, "blackp", .05); cyl(g, -2.3, 0, .37, .06, 1.6, "chass", rx=90)
     for s in (-1, 1): wheel(g, -2.3, s * .84, True); wheel(g, 1.3, s * .8)
-def bed(g, open_side=True, tarp=False):
+def bed(g, open_side=True, tarp=False, boards=True):
     x0, x1, w, z = BED; cx, L = (x0 + x1) / 2 - .03, x1 - x0 - .06
     box(g, cx, 0, z - .09, L, w, .06, "chass"); n = 9
     for i in range(n): box(g, cx, -w / 2 + w / n * (i + .5), z - .03, L, w / n - .008, .03, "plank", .004)
+    if not boards:   # платформа: ровный пол, кант и гнёзда под ремни
+        for q in (-1, 1):
+            box(g, cx, q * (w / 2 + .012), z - .1, L + .02, .035, .1, "orange", .008)
+            for k in range(9): box(g, x0 + .22 + k * (L - .4) / 8, q * (w / 2 + .035), z - .09, .07, .02, .075, "chass", .005)
+        box(g, cx - L / 2 - .02, 0, z - .1, .035, w + .06, .1, "orange", .01); box(g, x1 - .045, 0, z, .04, w + .04, 1.0, "orange", .01)
+        for k in range(5): box(g, x1 - .07, -w / 2 + .2 + k * (w - .4) / 4, z, .02, .05, 1.0, "chass", .004)
+        for q in (-1, 1): box(g, x1 - .05, q * (w / 2), z - .05, .07, .07, 1.08, "chass"); box(g, x0 - .03, q * .72, .62, .04, .3, .12, "red", .02)
+        return
     h = .42
     def board(y, zz, rx=0, m="orange"):
         o = box(g, cx, y, zz, L, .035, h, m, .01)
@@ -289,10 +297,34 @@ SVC = {  # картинка услуги: (масштаб, центр кадра
   "ofisnyj-pereezd": (3.8, (.2, .62), lambda: (desk(G(-.2, .25)), chair(G(-.35, -.75, 0, 200)), boxes(G(1.05, -.45, 0, -10)))),
   "perevozka-mebeli": (4.0, (.2, 1.0), lambda: (wardrobe(G(-.7, .5)), strap(G(-.7, .5), 1.22, .64, 2.0, x=-.3), strap(G(-.7, .5), 1.22, .64, 2.0, x=.3), fridge(G(.45, .45)), strap(G(.45, .45), .6, .68, 1.72), washer(G(.85, -.45)))),
   "gruzchiki": (3.3, (.2, .72), lambda: (trolley(G(-.35, .1, 0, -20)), boxes(G(.75, .1, 0, 8)))),
+  "bort": (6.9, (-.55, 1.05), lambda: truck(kind="bort")), "plat": (6.9, (-.55, .95), lambda: truck(kind="plat")),
   "mezhgorod": (6.9, (-.55, .95), lambda: truck(tarp=True)),
 }
-def truck(x=0, y=0, tarp=False, only=None):
+def planks(g, x, y, z, L=3.1, nx=6, nz=6, m="plank"):
+    for i in range(nx):
+        for k in range(nz): box(g, x + rnd.uniform(-.05, .05), y + (i - (nx - 1) / 2) * .125, z + .07 + k * .052, L + rnd.uniform(-.04, .04), .118, .046, m, .005)
+    for q in (-1.1, 0, 1.1): box(g, x + q, y, z, .08, nx * .125, .07, "oak2", .006)
+def pallet(g, x, y, z, nx=4, ny=3, nz=5, m="concrete"):
+    for q in (-.36, 0, .36): box(g, x, y + q, z, .82, .09, .09, "plank", .006)
+    for q in range(6): box(g, x - .37 + q * .148, y, z + .09, .11, .82, .022, "plank", .004)
+    for k in range(nz):
+        for i in range(nx):
+            for j in range(ny): box(g, x + (i - (nx - 1) / 2) * .2, y + (j - (ny - 1) / 2) * .27, z + .112 + k * .125, .194, .264, .12, m, .008)
+def belt(g, x, y0, y1, h, z):   # ремень поперёк груза
+    tube(g, [(x, y0 - .02, z - .05), (x, y0 - .02, z + h + .012), (x, y1 + .02, z + h + .012), (x, y1 + .02, z - .05)], .016, "tie")
+def load_bort(g):
+    Z = BED[3]
+    wardrobe(G(-.72, .62, Z)); fridge(G(-1.68, .62, Z)); boxes(G(-2.35, .55, Z, 4)); bags(G(-3.0, .5, Z), 7, 4)
+    sofa(G(-1.02, -.44, Z)); bags(G(-2.42, -.42, Z), 7, 2); carton(G(), -3.08, -.5, Z, .5, .5, .42, 6); carton(G(), -3.08, -.48, Z + .42, .4, .4, .32, -8)
+def load_plat(g):
+    Z = BED[3]
+    planks(g, -1.72, .48, Z, 3.15, 7, 8)
+    for x in (-.62, -1.6, -2.6): pallet(g, x, -.46, Z)
+    for x in (-.62, -1.6, -2.6): belt(g, x, -.9, -.03, .75, Z)
+    for x in (-.45, -2.95): belt(g, x, .04, .92, .5, Z)
+def truck(x=0, y=0, tarp=False, only=None, kind=None):
     g = G(x, y)
+    if kind: chassis(g); bed(g, open_side=False, boards=kind == "bort"); cab(g); (load_bort if kind == "bort" else load_plat)(g); return
     if only != "cab": chassis(g); bed(g, tarp=tarp)
     if only != "bed": cab(g)
 TX, TY = 0.0, 0.0
@@ -329,6 +361,7 @@ if WHAT in ("dvor", "all"):
         for k, (f, a, b) in ITEMS.items(): f(G(*(b if full else a)))
     render(WHAT + ("-full" if len(sys.argv) > 5 else ""))
 elif WHAT == "mashina": camera(6.6, (-.75, .62), 1.5); truck(0, 0); catcher(0, 0); render("mashina")
+elif WHAT.startswith("dvor-"): camera(SCALE, CENTER, ASP); yard(); truck(TX, TY, kind=WHAT[5:]); render(WHAT)
 elif WHAT == "kabina": camera(SCALE, CENTER, ASP); truck(TX, TY, only="cab"); headboard(G(TX, TY)); render("kabina")
 elif WHAT.startswith("item:"):   # -a: во дворе (машина вырезает закрытое), -b: в кузове
     k, side = WHAT[5:].split("-"); f, a, b = ITEMS[k]; camera(SCALE, CENTER, ASP)

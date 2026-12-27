@@ -198,6 +198,7 @@
     { pri: 2, k: ["переезд", "переех", "квартир"], a: "Переезд под ключ: разборка и сборка мебели, упаковка, погрузка, перевозка и подъём на этаж. Подробнее — /gruzoperevozki/pereezd/.", q: ["Сколько стоит?", "Нужны грузчики"] },
     { pri: 2, k: ["офис", "магазин", "склад", "организац", "юрлиц", "счет", "счёт", "договор", "оси", "кск"], a: "Работаем с компаниями: офисные переезды, вывоз мусора с объектов, счёт для юрлиц. Подробнее — /gruzoperevozki/ofisnyj-pereezd/." },
     { pri: 2, k: ["газел", "машин", "грузов", "перевез", "перевоз", "доставк", "olx", "олх"], a: "Газель для перевозки мебели, техники, коробок и стройматериалов по городу, можно с грузчиками. Подробнее — /gruzoperevozki/gazel/." },
+    { pri: 3, k: ["борт", "платформ", "площадк", "длинномер", "поддон", "паллет", "доск", "брус", "труб", "металл"], a: "Есть грузовик с бортами для мусора, мебели и переездов и грузовик без бортов, открытая платформа, для досок, труб, металла и поддонов. Подробнее — /gruzoperevozki/gruzoviki/." },
     { pri: 2, k: ["грузчик"], a: "Грузчики приезжают вместе с машиной или отдельно: погрузка, разгрузка, подъём на этаж. Подробнее — /gruzoperevozki/gruzchiki/." },
     { pri: 3, k: ["межгород", "другой город", "астан", "алмат", "темиртау", "балхаш", "жезказган", "павлодар", "шымкент", "усть-камен", "актау", "актоб", "атырау", "кокшетау", "костанай", "кызылорд", "петропавл", "в семей", "талдыкорган", "тараз", "туркестан", "уральск", "экибастуз", "по казахстану"], a: "Возим из Караганды по всему Казахстану и обратно: переезды, мебель, техника, грузы. Подробнее — /mezhgorod/.", q: ["Сколько стоит?", "Как заказать?"] },
     { k: ["темиртау", "сарань", "абай", "шахтинск", "топар", "долинк", "майкудук", "юго-восток", "пришахтинск", "сортировк", "район"], a: "Работаем по всей Караганде и в городах рядом: Темиртау, Сарань, Абай, Шахтинск. Подробнее — /rajony/." },
@@ -215,54 +216,21 @@
 
 })();
 
-/* ---------- 3D-двор: вещи грузятся в машину, список уходит в WhatsApp ---------- */
+/* ---------- первый экран: грузовик с бортами или без ---------- */
 (function () {
   var CFG = window.VG || {}, yd = document.querySelector("[data-yd]"); if (!yd) return;
   var all = function (q, c) { return Array.prototype.slice.call((c || document).querySelectorAll(q)); };
-  var chs = all("[data-t]"), md = all("[data-k]"), send = document.querySelector("[data-send]"), base = send && send.href;
-  var calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches, kind = "musor", touched = false, S = {};
-  function el(k, s) { return yd.querySelector(".yd-" + s + '[data-i="' + k + '"]'); }
-  function chip(k) { return chs.filter(function (b) { return b.getAttribute("data-t") === k; })[0]; }
-  chs.forEach(function (b) { var k = b.getAttribute("data-t"); S[k] = b.getAttribute("aria-pressed") === "true"; });
-  function name(k) { return chip(k).getAttribute(kind === "musor" ? "data-m" : "data-g"); }
-  function put(k, on) {
-    if (!name(k)) on = false;
-    if (S[k] === on) return; S[k] = on;
-    var a = el(k, "a"), b = el(k, "b"), d = b.getAttribute("data-d").split(","), c = chip(k);
-    c.setAttribute("aria-pressed", on ? "true" : "false");
-    var x = -d[0] / 100 * yd.clientWidth, y = -d[1] / 100 * yd.clientHeight, up = yd.clientHeight * .16;
-    b.getAnimations && b.getAnimations().forEach(function (q) { q.cancel(); });
-    function end() { b.classList.remove("fly"); a.classList.toggle("on", S[k]); b.classList.toggle("on", S[k]); }
-    if (calm || !b.animate) return end();
-    b.classList.add("on", "fly"); a.classList.add("on");
-    var K = [{ transform: "translate(" + x + "px," + y + "px)" }, { transform: "translate(" + x * .55 + "px," + (y * .55 - up) + "px)", offset: .5 }, { transform: "translate(0,0)" }];
-    if (!on) K = [{ transform: K[2].transform }, K[1], { transform: K[0].transform }];
-    var an = b.animate(K, { duration: 620, easing: "cubic-bezier(.45,.05,.35,1)" });
-    an.onfinish = end;
-  }
-  function say() {
-    var L = Object.keys(S).filter(function (k) { return S[k]; }).map(function (k) { return name(k).toLowerCase().replace("стиральная машина", "стиральную машину"); });
-    window.VGload = touched ? { kind: kind, list: L } : null;
-    if (send) send.href = touched && L.length ? "https://wa.me/" + CFG.wa + "?text=" + encodeURIComponent("Здравствуйте! Нужно " + (kind === "musor" ? "вывезти" : "перевезти") + ": " + L.join(", ") + ".\nСколько будет стоить?") : base;
-    document.dispatchEvent(new Event("vgload"));
-  }
-  function tap(k) { touched = true; put(k, !S[k]); say(); }
-  chs.forEach(function (b) { b.addEventListener("click", function () { tap(b.getAttribute("data-t")); }); });
-  all(".yd-a,.yd-b", yd).forEach(function (b) { b.addEventListener("click", function () { tap(b.getAttribute("data-i")); }); });
+  var md = all(".md [data-k]"), send = document.querySelector("[data-send]");
   md.forEach(function (m) {
     m.addEventListener("click", function () {
-      touched = true; kind = m.getAttribute("data-k");
+      var k = m.getAttribute("data-k"), w = m.getAttribute("data-wa");
       md.forEach(function (q) { q.setAttribute("aria-pressed", q === m ? "true" : "false"); });
-      Object.keys(S).forEach(function (k) {
-        var n = name(k), c = chip(k); c.hidden = !n; if (n) c.textContent = n;
-        if (!n) { S[k] = false; c.setAttribute("aria-pressed", "false"); el(k, "a").classList.remove("on"); el(k, "b").classList.remove("on", "fly"); }
-        el(k, "a").classList.toggle("off", !n); el(k, "b").classList.toggle("off", !n);
-      });
-      say();
+      all(".yd-c", yd).forEach(function (i) { i.classList.toggle("on", i.getAttribute("data-c") === k); });
+      all(".cr-t [data-p]").forEach(function (t) { t.hidden = t.getAttribute("data-p") !== k; });
+      if (send) send.href = "https://wa.me/" + CFG.wa + "?text=" + encodeURIComponent("Здравствуйте! Нужен " + w + ".\nСколько будет стоить?");
+      window.VGcar = w; document.dispatchEvent(new Event("vgcar"));
     });
   });
-  // подсказка: одна вещь грузится сама, чтобы было видно, что двор живой
-  if (!calm) window.addEventListener("load", function () { setTimeout(function () { if (!touched) put("shkaf", true); }, 1300); });
 })();
 
 /* ---------- заявка → WhatsApp ---------- */
@@ -275,8 +243,8 @@
     function upd() {
       var k = (f.querySelector("input[name=bdK]:checked") || {}).value || "musor";
       if (to) to.hidden = k === "musor";
-      var L = ["Здравствуйте! " + K[k] + "."], G = window.VGload;
-      if (G && G.list.length) { if (k === "musor") L[0] = "Здравствуйте! Нужно вывезти: " + G.list.join(", ") + "."; else L.push("Перевезти: " + G.list.join(", ") + "."); }
+      var L = ["Здравствуйте! " + K[k] + "."], C = (f.querySelector("input[name=bdC]:checked") || {}).value;
+      if (C) L.push("Нужен " + C + ".");
       if (v("bdV")) L.push("Объём: " + v("bdV").toLowerCase() + ".");
       var et = v("bdE") === "Частный дом" ? "Частный дом." : v("bdE") ? "Этаж: " + v("bdE") + (v("bdL") ? ", лифт " + v("bdL").toLowerCase() : "") + "." : "";
       if (et) L.push(et);
@@ -291,9 +259,7 @@
     }
     f.addEventListener("input", upd); f.addEventListener("change", upd);
     f.addEventListener("submit", function (e) { e.preventDefault(); });
-    document.addEventListener("vgload", function () {
-      var G = window.VGload, r = f.querySelector('input[name=bdK][value="' + (G && G.kind) + '"]'); if (r) r.checked = true; upd();
-    });
+    document.addEventListener("vgcar", function () { Array.prototype.slice.call(f.querySelectorAll("input[name=bdC]")).forEach(function (r) { r.checked = r.value === window.VGcar; }); upd(); });
     upd();
   });
 })();
