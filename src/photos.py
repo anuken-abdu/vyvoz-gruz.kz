@@ -6,7 +6,7 @@ from PIL import Image, ImageOps
 R = pathlib.Path(__file__).resolve().parent.parent; SRC = R / "images" / "photos"; OUT = R / "assets" / "img" / "ph"; OUT.mkdir(parents=True, exist_ok=True)
 AR = 3 / 2
 SPEC = {"hero": [640, 1000, 1500], "mezhgorod": [640, 1000, 1500],
-        **{n: [480, 800, 1200] for n in ["stroitelnyj-musor", "vyvoz-mebeli", "vyvoz-hlama", "sadovyj-musor", "demontazh", "tehnika", "gazel-tent", "pereezd", "samosval"]}}
+        **{n: [480, 800, 1200] for n in ["stroitelnyj-musor", "vyvoz-mebeli", "vyvoz-hlama", "sadovyj-musor", "demontazh", "tehnika", "gazel", "pereezd", "ofisnyj-pereezd", "perevozka-mebeli", "gruzchiki"]}}
 for f in OUT.glob("*.webp"): f.unlink()
 sizes = {}
 for name, ws in SPEC.items():

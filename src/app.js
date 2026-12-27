@@ -11,7 +11,7 @@
   function setNav(o) { body.classList.toggle("nav-open", o); if (burger) burger.setAttribute("aria-expanded", o ? "true" : "false"); }
   if (burger) burger.addEventListener("click", function () { setNav(!body.classList.contains("nav-open")); });
   $$(".nav a").forEach(function (a) { a.addEventListener("click", function () { setNav(false); }); });
-  window.addEventListener("resize", function () { if (window.innerWidth > 900) setNav(false); });
+  window.addEventListener("resize", function () { if (window.innerWidth > 1140) setNav(false); });
 
   /* ---------- конверсии ---------- */
   var ADS = CFG.ads || [], last = {};
@@ -215,7 +215,57 @@
 
 })();
 
-/* ---------- конструктор заявки → WhatsApp ---------- */
+/* ---------- 3D-двор: вещи грузятся в машину, список уходит в WhatsApp ---------- */
+(function () {
+  var CFG = window.VG || {}, yd = document.querySelector("[data-yd]"); if (!yd) return;
+  var all = function (q, c) { return Array.prototype.slice.call((c || document).querySelectorAll(q)); };
+  var chs = all("[data-t]"), md = all("[data-k]"), send = document.querySelector("[data-send]"), base = send && send.href;
+  var calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches, kind = "musor", touched = false, S = {};
+  function el(k, s) { return yd.querySelector(".yd-" + s + '[data-i="' + k + '"]'); }
+  function chip(k) { return chs.filter(function (b) { return b.getAttribute("data-t") === k; })[0]; }
+  chs.forEach(function (b) { var k = b.getAttribute("data-t"); S[k] = b.getAttribute("aria-pressed") === "true"; });
+  function name(k) { return chip(k).getAttribute(kind === "musor" ? "data-m" : "data-g"); }
+  function put(k, on) {
+    if (!name(k)) on = false;
+    if (S[k] === on) return; S[k] = on;
+    var a = el(k, "a"), b = el(k, "b"), d = b.getAttribute("data-d").split(","), c = chip(k);
+    c.setAttribute("aria-pressed", on ? "true" : "false");
+    var x = -d[0] / 100 * yd.clientWidth, y = -d[1] / 100 * yd.clientHeight, up = yd.clientHeight * .16;
+    b.getAnimations && b.getAnimations().forEach(function (q) { q.cancel(); });
+    function end() { b.classList.remove("fly"); a.classList.toggle("on", S[k]); b.classList.toggle("on", S[k]); }
+    if (calm || !b.animate) return end();
+    b.classList.add("on", "fly"); a.classList.add("on");
+    var K = [{ transform: "translate(" + x + "px," + y + "px)" }, { transform: "translate(" + x * .55 + "px," + (y * .55 - up) + "px)", offset: .5 }, { transform: "translate(0,0)" }];
+    if (!on) K = [{ transform: K[2].transform }, K[1], { transform: K[0].transform }];
+    var an = b.animate(K, { duration: 620, easing: "cubic-bezier(.45,.05,.35,1)" });
+    an.onfinish = end;
+  }
+  function say() {
+    var L = Object.keys(S).filter(function (k) { return S[k]; }).map(function (k) { return name(k).toLowerCase().replace("стиральная машина", "стиральную машину"); });
+    window.VGload = touched ? { kind: kind, list: L } : null;
+    if (send) send.href = touched && L.length ? "https://wa.me/" + CFG.wa + "?text=" + encodeURIComponent("Здравствуйте! Нужно " + (kind === "musor" ? "вывезти" : "перевезти") + ": " + L.join(", ") + ".\nСколько будет стоить?") : base;
+    document.dispatchEvent(new Event("vgload"));
+  }
+  function tap(k) { touched = true; put(k, !S[k]); say(); }
+  chs.forEach(function (b) { b.addEventListener("click", function () { tap(b.getAttribute("data-t")); }); });
+  all(".yd-a,.yd-b", yd).forEach(function (b) { b.addEventListener("click", function () { tap(b.getAttribute("data-i")); }); });
+  md.forEach(function (m) {
+    m.addEventListener("click", function () {
+      touched = true; kind = m.getAttribute("data-k");
+      md.forEach(function (q) { q.setAttribute("aria-pressed", q === m ? "true" : "false"); });
+      Object.keys(S).forEach(function (k) {
+        var n = name(k), c = chip(k); c.hidden = !n; if (n) c.textContent = n;
+        if (!n) { S[k] = false; c.setAttribute("aria-pressed", "false"); el(k, "a").classList.remove("on"); el(k, "b").classList.remove("on", "fly"); }
+        el(k, "a").classList.toggle("off", !n); el(k, "b").classList.toggle("off", !n);
+      });
+      say();
+    });
+  });
+  // подсказка: одна вещь грузится сама, чтобы было видно, что двор живой
+  if (!calm) window.addEventListener("load", function () { setTimeout(function () { if (!touched) put("shkaf", true); }, 1300); });
+})();
+
+/* ---------- заявка → WhatsApp ---------- */
 (function () {
   var CFG = window.VG || {};
   Array.prototype.slice.call(document.querySelectorAll("[data-bd]")).forEach(function (f) {
@@ -225,7 +275,8 @@
     function upd() {
       var k = (f.querySelector("input[name=bdK]:checked") || {}).value || "musor";
       if (to) to.hidden = k === "musor";
-      var L = ["Здравствуйте! " + K[k] + "."];
+      var L = ["Здравствуйте! " + K[k] + "."], G = window.VGload;
+      if (G && G.list.length) { if (k === "musor") L[0] = "Здравствуйте! Нужно вывезти: " + G.list.join(", ") + "."; else L.push("Перевезти: " + G.list.join(", ") + "."); }
       if (v("bdV")) L.push("Объём: " + v("bdV").toLowerCase() + ".");
       var et = v("bdE") === "Частный дом" ? "Частный дом." : v("bdE") ? "Этаж: " + v("bdE") + (v("bdL") ? ", лифт " + v("bdL").toLowerCase() : "") + "." : "";
       if (et) L.push(et);
@@ -240,6 +291,9 @@
     }
     f.addEventListener("input", upd); f.addEventListener("change", upd);
     f.addEventListener("submit", function (e) { e.preventDefault(); });
+    document.addEventListener("vgload", function () {
+      var G = window.VGload, r = f.querySelector('input[name=bdK][value="' + (G && G.kind) + '"]'); if (r) r.checked = true; upd();
+    });
     upd();
   });
 })();

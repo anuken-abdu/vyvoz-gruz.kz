@@ -6,34 +6,42 @@ OUT = ROOT / "assets/img/og"; OUT.mkdir(parents=True, exist_ok=True)
 F = ROOT / "assets/fonts"
 def ff(n): return base64.b64encode((F / n).read_bytes()).decode()
 ICON = ROOT / "assets/icon-512.png"
+S3 = ROOT / "assets/img/3d"
+import re
+TRUCK = re.search(r"TRUCK = '(.*?)'\n", (ROOT / "src/build.py").read_text("utf-8")).group(1)
 CSS = f"""
-@font-face{{font-family:U;src:url(data:font/woff2;base64,{ff('rubik-cyrillic-700-normal.woff2')})}}
-@font-face{{font-family:U;src:url(data:font/woff2;base64,{ff('rubik-latin-700-normal.woff2')});unicode-range:U+0000-00FF}}
+@font-face{{font-family:U;src:url(data:font/woff2;base64,{ff('geologica-cyrillic-800-normal.woff2')})}}
+@font-face{{font-family:U;src:url(data:font/woff2;base64,{ff('geologica-latin-800-normal.woff2')});unicode-range:U+0000-00FF}}
 *{{margin:0;box-sizing:border-box}}
-body{{width:1200px;height:630px;background:#f7f6f2;font-family:U;color:#16202a;position:relative;overflow:hidden}}
-.o,.s{{position:absolute;right:0;width:300px;height:315px}}
-.o{{top:0;background:#f2780c}}.s{{bottom:0;background:#2457e6}}
-.b{{position:absolute;left:72px;top:60px;display:flex;align-items:center;gap:18px;font-size:38px;letter-spacing:-.02em;color:#f2780c}}
-.b img{{width:68px;height:68px;border-radius:18px}}.b i{{font-style:normal;color:#2457e6}}
-h1{{position:absolute;left:72px;right:360px;top:190px;font-size:{{fs}}px;line-height:1.1;letter-spacing:-.02em}}
-.t{{position:absolute;left:72px;bottom:54px;font-size:38px}}
+body{{width:1200px;height:630px;background:#13202d;font-family:U;color:#fff;position:relative;overflow:hidden}}
+.p{{position:absolute;right:-10px;bottom:0;width:620px}}
+.b{{position:absolute;left:60px;top:48px;display:flex;align-items:center;gap:18px;font-size:34px;line-height:.92;letter-spacing:-.04em}}
+.b svg{{width:96px}}.b i{{font-style:normal;color:#f5811f;display:block}}
+h1{{position:absolute;left:60px;width:640px;top:168px;font-size:{{fs}}px;line-height:1.02;letter-spacing:-.045em}}
+.t{{position:absolute;left:60px;bottom:52px;font-size:42px;letter-spacing:-.04em;background:#f5811f;color:#13202d;padding:14px 24px 16px;border-radius:4px}}
 """
-def html(title, icon):
-    fs = 70 if len(title) <= 30 else 60 if len(title) <= 48 else 50
-    return f"""<html><head><style>{CSS.replace('{fs}', str(fs))}</style></head><body><div class="o"></div><div class="s"></div>
-<div class="b"><img src="data:image/png;base64,{icon}"><div>Вывоз<i>Груз</i></div></div><h1>{title}</h1><div class="t">8 708 825 56 90</div></body></html>"""
+SC = json.loads((ROOT / "src/scene.json").read_text())["svc"]
+def pic(key):
+    k = "mezhgorod" if key.startswith("mezhgorod") else "stroitelnyj-musor" if key == "vyvoz-musora" else re.sub("^(vyvoz-musora|gruzoperevozki)-", "", key)
+    k = {"vyvoz-tehniki": "tehnika"}.get(k, k)
+    if k not in SC: k = "pereezd"
+    return base64.b64encode((S3 / f"u-{k}-{SC[k][-1]}.webp").read_bytes()).decode()
+nb = lambda t: re.sub(r"(?<![А-Яа-я])([А-Яа-я]{1,3}) ", "\\1\u00a0", t).replace(" —", "\u00a0—")
+def html(title, key):
+    fs = 80 if len(title) <= 22 else 68 if len(title) <= 34 else 58
+    return f"""<html><head><style>{CSS.replace('{fs}', str(fs))}</style></head><body><img class="p" src="data:image/webp;base64,{pic(key)}">
+<div class="b">{TRUCK}<div>Вывоз<i>Груз</i></div></div><h1>{nb(title)}</h1><div class="t">8 708 825 56 90</div></body></html>"""
 async def main():
     og = json.loads((ROOT / "src/og_list.json").read_text("utf-8"))
-    icon = base64.b64encode(ICON.read_bytes()).decode()
     cache_f = OUT / ".cache.json"; cache = json.loads(cache_f.read_text()) if cache_f.exists() else {}
-    ih = hashlib.md5(ICON.read_bytes() + CSS.encode()).hexdigest()
+    ih = hashlib.md5(CSS.encode()).hexdigest()
     async with async_playwright() as p:
         b = await p.chromium.launch(); pg = await b.new_page(viewport={"width": 1200, "height": 630})
         n = 0
         for url, (key, title) in og.items():
-            h = hashlib.md5((ih + title).encode()).hexdigest()
+            h = hashlib.md5((ih + "3" + key + title).encode()).hexdigest()
             if cache.get(key) == h and (OUT / f"{key}.jpg").exists(): continue
-            await pg.set_content(html(title, icon)); await pg.wait_for_timeout(80)
+            await pg.set_content(html(title, key)); await pg.wait_for_timeout(80)
             await pg.screenshot(path=str(OUT / f"{key}.jpg"), type="jpeg", quality=86); cache[key] = h; n += 1
         await b.close()
     cache_f.write_text(json.dumps(cache)); print("og rendered:", n)
