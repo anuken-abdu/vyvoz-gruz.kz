@@ -41,7 +41,7 @@ def photo(name, alt, sizes="(min-width: 1100px) 33vw, 92vw", cls="", eager=False
     return f'<img class="{cls}" src="/assets/img/ph/{name}-{mid}.webp?v={VER}" srcset="{src}" sizes="{sizes}" width="{w0}" height="{h0}" alt="{E(alt)}" {load}>'
 
 def logo():
-    return f'<a class="logo" href="/" aria-label="{BRAND} — на главную"><span class="logo-m" aria-hidden="true"><i></i><i></i></span><span class="logo-t"><b>Вывоз</b><b>Груз</b></span></a>'
+    return f'<a class="logo" href="/" aria-label="{BRAND} — на главную"><span class="logo-m" aria-hidden="true"><i></i><em>ВГ</em></span><span class="logo-t">Вывоз<b>Груз</b></span></a>'
 
 NAV = [("/vyvoz-musora/", "Вывоз мусора"), ("/gruzoperevozki/", "Грузоперевозки"), ("/mezhgorod/", "Межгород"), ("/rajony/", "Районы"), ("/voprosy/", "Вопросы"), ("/kontakty/", "Контакты")]
 
@@ -115,14 +115,14 @@ def page(url, title, desc, body, cur="", ld=(), crumbs=None, og=None, og_title=N
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>{E(title)}</title><meta name="description" content="{E(desc)}">
 <link rel="canonical" href="{full}"><meta name="robots" content="index,follow,max-image-preview:large">
-<meta name="theme-color" content="#1b1d1f"><meta name="geo.region" content="{GEO_REGION}"><meta name="geo.placename" content="{CITY}">
+<meta name="theme-color" content="#ffffff"><meta name="geo.region" content="{GEO_REGION}"><meta name="geo.placename" content="{CITY}">
 <meta property="og:type" content="website"><meta property="og:locale" content="ru_KZ"><meta property="og:site_name" content="{BRAND}">
 <meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}"><meta property="og:url" content="{full}">
 <meta property="og:image" content="{SITE}/assets/img/og/{og}.jpg?v={VER}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest">
-<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="{BRAND}"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<link rel="preload" href="/assets/fonts/oswald-cyrillic-600-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/fonts/golos-text-cyrillic-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="{BRAND}"><meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="preload" href="/assets/fonts/rubik-cyrillic-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/nunito-sans-cyrillic-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/styles.css?v={VER}">
 {"".join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>' for x in lds)}
 </head><body>
@@ -197,20 +197,25 @@ def ck(items):
     return '<ul class="ck">' + "".join(f'<li>{x}</li>' for x in items) + "</ul>"
 
 def band(title="Позвоните, назовём цену сразу", sub="Или пришлите фото в WhatsApp: подберём машину и грузчиков и скажем стоимость до выезда."):
-    return f'''<section class="band"><div class="wrap band-in"><div><h2>{title}</h2><p>{sub}</p></div><div class="band-c"><a class="band-tel" href="tel:{TEL}" data-ev="call">{PHONE_LOCAL}</a><a class="btn btn-w" href="{WA_URL()}" target="_blank" rel="noopener" data-ev="wa">{ic("wa")}<span>Написать в WhatsApp</span></a></div></div></section>'''
+    return f'''<section class="band"><div class="wrap"><div class="band-in"><div><h2>{title}</h2><p>{sub}</p></div><div class="band-c"><a class="band-tel" href="tel:{TEL}" data-ev="call">{PHONE_LOCAL}</a><a class="btn btn-w" href="{WA_URL()}" target="_blank" rel="noopener" data-ev="wa">{ic("wa")}<span>Написать в WhatsApp</span></a></div></div></div></section>'''
 
 def ph(h1, lead, img=None, alt="", tone=""):
     pic = f'<div class="ph-pic">{photo(img, alt or h1, "(min-width: 1100px) 44vw, 94vw", "", True)}</div>' if img else ""
     return f'''<section class="ph{" ph-i" if img else ""} {tone}"><div class="wrap ph-in"><div class="ph-t"><!--CRUMBS--><h1>{h1}</h1><p class="lead">{lead}</p>{cta()}</div>{pic}</div></section>'''
 
+def door(hub, title, img, items, cls, mezh=False):
+    li = "".join(f'<li><a href="{URL_OF(hub, x)}">{x["short"]}</a></li>' for x in items)
+    if mezh: li += '<li><a href="/mezhgorod/">Межгород</a></li>'
+    return f'''<div class="door {cls}"><a class="door-pic" href="/{hub}/" tabindex="-1" aria-hidden="true">{photo(img, title, "(min-width: 1100px) 22vw, 46vw", "", True)}</a>
+<div class="door-b"><a class="door-h" href="/{hub}/">{title}{ic("arrow")}</a><ul>{li}</ul></div></div>'''
+
 # ---------- страницы ----------
 def build_home():
     body = f"""<section class="hero"><div class="wrap hero-in">
-<div class="hero-t"><p class="hero-k"><span class="k-r">Вывоз мусора</span><span class="k-x">+</span><span class="k-g">грузоперевозки</span></p>
-<h1>Вывезем мусор и перевезём груз {CITY_IN}</h1>
-<p class="hero-s">Строительный мусор, старая мебель и хлам, переезды, Газели с грузчиками и перевозки по всему Казахстану. Цену называем до выезда.</p>
+<div class="hero-t"><h1>Вывоз мусора и грузоперевозки {CITY_IN}</h1>
+<p class="hero-s">Вынесем и вывезем строительный мусор, старую мебель и хлам. Перевезём квартиру, офис или груз по городу и по всему Казахстану. Цену называем до выезда.</p>
 {cta("cta-l")}</div>
-<div class="hero-pic">{photo("hero", f"Газель с мусором и мебелью у подъезда многоэтажки {CITY_IN}", "(min-width: 1100px) 50vw, 94vw", "", True)}</div>
+<div class="doors">{door("vyvoz-musora", "Вывоз мусора", "stroitelnyj-musor", MUSOR[:4], "d-o")}{door("gruzoperevozki", "Грузоперевозки", "gazel-tent", GRUZ[:3], "d-b", True)}</div>
 </div></section>
 {sec("Что нужно сделать?", switch(), "Переключите вкладку: вывоз мусора или перевозка.", "sec-sw")}
 {sec("Соберите заявку за минуту", builder(), "Выберите, что нужно, и отправьте диспетчеру в WhatsApp. Ответим с ценой.", "sec-bd", hid="zayavka")}
@@ -348,7 +353,7 @@ def build_meta():
         "id": "/", "name": f"{BRAND} — вывоз мусора и грузоперевозки", "short_name": BRAND, "lang": "ru",
         "description": f"Вывоз мусора и грузоперевозки {CITY_IN}: звонок, WhatsApp и заявка в одно касание.",
         "start_url": "/?source=app", "scope": "/", "display": "standalone", "orientation": "portrait",
-        "background_color": "#1b1d1f", "theme_color": "#1b1d1f", "categories": ["business", "utilities"],
+        "background_color": "#f7f6f2", "theme_color": "#ffffff", "categories": ["business", "utilities"],
         "icons": [{"src": f"/icon-192.png?v={VER}", "sizes": "192x192", "type": "image/png", "purpose": "any"},
                   {"src": f"/icon-512.png?v={VER}", "sizes": "512x512", "type": "image/png", "purpose": "any"},
                   {"src": f"/icon-maskable-512.png?v={VER}", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}],
