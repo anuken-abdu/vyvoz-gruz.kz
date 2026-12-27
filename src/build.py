@@ -377,5 +377,7 @@ if __name__ == "__main__":
     if DIST.exists(): shutil.rmtree(DIST)
     DIST.mkdir()
     build_assets(); build_home(); build_services(); build_mezhgorod(); build_misc(); build_meta()
+    import foto_tz
+    (DIST / "foto").mkdir(); (DIST / "foto" / "index.html").write_text(foto_tz.render(), encoding="utf-8")
     (DIST / f"{INDEXNOW_KEY}.txt").write_text(INDEXNOW_KEY, encoding="utf-8")
     print("pages:", len(OG))
