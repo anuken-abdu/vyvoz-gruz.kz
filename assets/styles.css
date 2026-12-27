@@ -312,10 +312,10 @@ p{margin:0}
   .logo-t{font-size:20px}.logo-m{width:36px;height:36px}
   .cta .btn{flex:1 1 100%}
   .doors{gap:12px}
-  .door-b{padding:14px 14px 16px;gap:10px}
+  .door-b{padding:12px 12px 14px;gap:10px}
   .door ul{display:none}
-  .door-h{font-size:17px}
-  .door-h .i{width:26px;height:26px;padding:4px}
+  .door-h{font-size:clamp(14px,4.3vw,19px);min-height:2.3em}
+  .door-h .i{display:none}
   .door-pic img,.door-pic .ph-miss{aspect-ratio:1/1}
   .sw-t label{min-height:52px;font-size:16px;padding:0 10px}
   .cd{grid-template-columns:1fr}

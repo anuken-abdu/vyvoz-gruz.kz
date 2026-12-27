@@ -7,26 +7,21 @@ F = ROOT / "assets/fonts"
 def ff(n): return base64.b64encode((F / n).read_bytes()).decode()
 ICON = ROOT / "assets/icon-512.png"
 CSS = f"""
-@font-face{{font-family:U;src:url(data:font/woff2;base64,{ff('oswald-cyrillic-700-normal.woff2')})}}
-@font-face{{font-family:O;src:url(data:font/woff2;base64,{ff('golos-text-cyrillic-600-normal.woff2')})}}
-@font-face{{font-family:O;src:url(data:font/woff2;base64,{ff('golos-text-latin-600-normal.woff2')});unicode-range:U+0000-00FF}}
-@font-face{{font-family:U;src:url(data:font/woff2;base64,{ff('oswald-latin-700-normal.woff2')});unicode-range:U+0000-00FF}}
+@font-face{{font-family:U;src:url(data:font/woff2;base64,{ff('rubik-cyrillic-700-normal.woff2')})}}
+@font-face{{font-family:U;src:url(data:font/woff2;base64,{ff('rubik-latin-700-normal.woff2')});unicode-range:U+0000-00FF}}
 *{{margin:0;box-sizing:border-box}}
-body{{width:1200px;height:630px;background:#1b1d1f;font-family:O;color:#fff;position:relative;overflow:hidden}}
-.g{{position:absolute;right:0;top:0;width:330px;height:100%;background:#d6522a;clip-path:polygon(120px 0,100% 0,100% 100%,0 100%)}}
-.p{{position:absolute;left:0;right:0;top:500px;height:12px;background:repeating-linear-gradient(90deg,#c8ef3c 0 70px,transparent 70px 118px)}}
-.f{{display:none}}
-.b{{position:absolute;left:72px;top:60px;display:flex;align-items:center;gap:18px;font-family:U;font-size:30px;text-transform:uppercase;line-height:1}}
-.b img{{width:64px;height:64px;border-radius:16px}}
-.b small{{display:block;font-family:U;font-size:30px;letter-spacing:.04em;color:#c8ef3c;line-height:1}}
-h1{{position:absolute;left:72px;right:380px;top:180px;font-family:U;font-size:{{fs}}px;line-height:1.02;text-transform:uppercase}}
-.t{{position:absolute;left:72px;bottom:44px;font-size:32px;font-weight:600}}
-.t b{{color:#c8ef3c}}
+body{{width:1200px;height:630px;background:#f7f6f2;font-family:U;color:#16202a;position:relative;overflow:hidden}}
+.o,.s{{position:absolute;right:0;width:300px;height:315px}}
+.o{{top:0;background:#f2780c}}.s{{bottom:0;background:#2457e6}}
+.b{{position:absolute;left:72px;top:60px;display:flex;align-items:center;gap:18px;font-size:38px;letter-spacing:-.02em;color:#f2780c}}
+.b img{{width:68px;height:68px;border-radius:18px}}.b i{{font-style:normal;color:#2457e6}}
+h1{{position:absolute;left:72px;right:360px;top:190px;font-size:{{fs}}px;line-height:1.1;letter-spacing:-.02em}}
+.t{{position:absolute;left:72px;bottom:54px;font-size:38px}}
 """
 def html(title, icon):
-    fs = 76 if len(title) <= 30 else 62 if len(title) <= 48 else 52
-    return f"""<html><head><style>{CSS.replace('{fs}', str(fs))}</style></head><body><div class="g"></div><div class="p"></div><div class="f" style="left:860px"></div><div class="f" style="left:300px"></div>
-<div class="b"><img src="data:image/png;base64,{icon}"><div>Вывоз<small>ГРУЗ</small></div></div><h1>{title}</h1><div class="t">8 708 825 56 90 <b>WhatsApp</b></div></body></html>"""
+    fs = 70 if len(title) <= 30 else 60 if len(title) <= 48 else 50
+    return f"""<html><head><style>{CSS.replace('{fs}', str(fs))}</style></head><body><div class="o"></div><div class="s"></div>
+<div class="b"><img src="data:image/png;base64,{icon}"><div>Вывоз<i>Груз</i></div></div><h1>{title}</h1><div class="t">8 708 825 56 90</div></body></html>"""
 async def main():
     og = json.loads((ROOT / "src/og_list.json").read_text("utf-8"))
     icon = base64.b64encode(ICON.read_bytes()).decode()
