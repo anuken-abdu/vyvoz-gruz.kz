@@ -325,3 +325,5 @@ p{margin:0;text-wrap:pretty}
 @media (min-width:1400px){.rt:not(.rt-m):not(.rt5){grid-template-columns:repeat(6,minmax(0,1fr))}.rt:not(.rt-m) a{white-space:nowrap}}
 @media (max-width:1180px){.rt5 li:last-child:nth-child(odd){grid-column:1/-1}}
 .prose p+p{margin-top:14px}
+@media (min-width:1400px) and (max-width:1700px){.rt:not(.rt-m) a{gap:6px;font-size:18px;letter-spacing:-.035em}}
+@media (max-width:389px){.rt a{gap:4px;letter-spacing:-.04em}}

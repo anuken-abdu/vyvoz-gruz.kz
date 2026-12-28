@@ -210,7 +210,7 @@ def karta(exclude=None):
     im = img3("karta", SCENE["karta"], "Карта Казахстана с дорогами из Караганды в крупные города, от Актау до Усть-Каменогорска", "(min-width: 1800px) 1700px, 94vw", (2000, round(2000 / KARTA["asp"])))
     return f'<div class="mp" style="--asp:{KARTA["asp"]}">{im}<b style="--x:{p["karaganda"][0]}%;--y:{p["karaganda"][1]}%">Караганда</b>{a}</div>' + routes(exclude, " rt-m")
 def routes(exclude=None, cls=""):
-    li = "".join(f'<li><a href="/mezhgorod/karaganda-{s}/">{n}{ic("arrow")}</a></li>' for s, n, _ in ROUTES if s != exclude)
+    li = "".join(f'<li><a href="/mezhgorod/karaganda-{s}/">{n}{ic("arrow")}</a></li>' for s, n, _ in ROUTES if s != exclude and (not exclude or s != ("aktau" if exclude == "temirtau" else "temirtau")))
     return f'<ul class="rt{cls}">{li}</ul>'
 
 TOWN_A = {t["name"]: f'<a href="/rajony/{t["slug"]}/">{t["name"]}</a>' for t in TOWNS}
