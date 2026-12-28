@@ -306,7 +306,7 @@ SVC = {  # картинка услуги: (масштаб, центр кадра
   "stroitelnyj-musor": (3.2, (.12, .6), lambda: (bags(G(-.55, -.2)), bags(G(.35, .5), 7, 5), bricks(G(.75, -.45, 0, 12)))),
   "vyvoz-mebeli": (4.1, (.15, 1.0), lambda: (wardrobe(G(-.75, .75)), sofa(G(.15, -.55, 0, 4)))),
   "vyvoz-hlama": (3.6, (.2, .62), lambda: (boxes(G(-.75, .1)), tyres(G(.15, .35), n=4), chair(G(.9, .1, 0, -35)), bags(G(.15, -.85), 3, 8))),
-  "sadovyj-musor": (4.1, (.15, .92), lambda: (branches(G(-.7, .45), 13, 6, 1.5), logs(G(.55, .2, 0, 20)), bags(G(.05, -.85), 5, 9))),
+  "sadovyj-musor": (4.9, (.15, 1.1), lambda: (branches(G(-.7, .45), 13, 6, 1.5), logs(G(.55, .2, 0, 20)), bags(G(.05, -.85), 5, 9))),
   "demontazh": (4.0, (.2, 1.0), lambda: (box(G(), -.15, .62, 0, 2.5, .07, .06, "concrete"), olddoor(G(), -.75, .3), olddoor(G(), -.35, .12, -6), planks(G(.95, .1, 0, 0), 0, 0, 0, 1.5, 4, 5), bricks(G(-.35, -.8, 0, -8), nx=5))),
   "tehnika": (3.8, (.2, .92), lambda: (fridge(G(-.75, .3, 0, 0)), stove(G(.08, .2)), washer(G(.85, -.1)))),
   "gazel": (6.9, (-.55, .75), lambda: truck()),

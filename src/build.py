@@ -328,7 +328,7 @@ def build_towns():
         others = "".join(f'<li><a href="/rajony/{o["slug"]}/">{o["name"]}{ic("arrow")}</a></li>' for o in TOWNS if o is not t)
         body = f"""{ph(h1, t["text"], "bort", h1)}
 {sec("Что делаем", ck(t["points"]), "", "sp")}{sec("Вывоз мусора", cards(MUSOR, "vyvoz-musora"), "", "sec-l")}{sec("Грузоперевозки", cards(GRUZ, "gruzoperevozki", mezh=True))}
-{sec("Соберите заявку", builder(), "Адрес, этаж и дата уйдут в WhatsApp одним сообщением.", "sp sec-l")}{sec("Вопросы", faq_html(fq), "", "sp")}{sec("Города рядом", f'<ul class="rt">{others}</ul>', "", "sec-w")}{band()}"""
+{sec("Соберите заявку", builder(), "Адрес, этаж и дата уйдут в WhatsApp одним сообщением.", "sp sec-l")}{sec("Вопросы", faq_html(fq), "", "sp")}{sec("Города рядом", f'<ul class="rt rt5">{others}</ul>', "", "sec-w")}{band()}"""
         write(url, page(url, f"{h1} — {BRAND}", f'{t["text"]} Тел. {PHONE_LOCAL}.', body, "/rajony/", [ld_svc(h1, t["text"], url, "Вывоз мусора и грузоперевозки", t["name"]), ld_faq(fq)], crumbs=[("/rajony/", "Районы"), (url, t["name"])], og_title=h1))
 
 def build_guides():
