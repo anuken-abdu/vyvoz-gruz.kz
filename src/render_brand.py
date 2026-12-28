@@ -39,7 +39,7 @@ async def main():
         b = await p.chromium.launch(); pg = await b.new_page(viewport={"width": 1200, "height": 630})
         n = 0
         for url, (key, title) in og.items():
-            h = hashlib.md5((ih + "4" + key + title).encode()).hexdigest()
+            h = hashlib.md5((ih + "5" + key + title).encode()).hexdigest()
             if cache.get(key) == h and (OUT / f"{key}.jpg").exists(): continue
             await pg.set_content(html(title, key)); await pg.wait_for_timeout(80)
             await pg.screenshot(path=str(OUT / f"{key}.jpg"), type="jpeg", quality=86); cache[key] = h; n += 1
