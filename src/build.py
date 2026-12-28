@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Генератор сайта «Вывоз-Груз»: python3 src/build.py → dist/"""
+"""Генератор сайта «Вывоз Груз»: python3 src/build.py → dist/"""
 import html, re, json, pathlib, shutil, datetime, hashlib, urllib.parse
 from data import *
 
@@ -40,10 +40,9 @@ def photo(name, alt, sizes="(min-width: 1100px) 33vw, 92vw", cls="", eager=False
     load = 'fetchpriority="high"' if eager else 'loading="lazy" decoding="async"'
     return f'<img class="{cls}" src="/assets/img/ph/{name}-{mid}.webp?v={VER}" srcset="{src}" sizes="{sizes}" width="{w0}" height="{h0}" alt="{E(alt)}" {load}>'
 
-TRUCK = '<svg viewBox="0 0 124 62" aria-hidden="true" focusable="false"><path fill="#f5811f" d="M2 24h33v24H2zM38 6h40v42H38z"/><path fill="#fff" fill-rule="evenodd" d="M81 15h20q3 0 5 3l8 12 6 3q2 1 2 4v11H81zM88 21v10h17l-6-9q-.7-1-2-1z"/><circle cx="24" cy="49" r="11" fill="#fff" stroke="#13202d" stroke-width="4"/><circle cx="101" cy="49" r="11" fill="#fff" stroke="#13202d" stroke-width="4"/></svg>'
+MARK = '<svg viewBox="8 2 84 95" aria-hidden="true" focusable="false"><path fill="#f5811f" d="M50.0 46.5L87.9 24.6L50.0 2.8L12.1 24.6z"/><path fill="currentColor" d="M46.9 51.7L9.0 29.8L9.0 72.4L46.9 94.2zM53.1 51.7L91.0 29.8L91.0 72.4L78.7 79.5L78.7 53.7L64.8 61.7L64.8 87.5L53.1 94.2z"/></svg>'
 def logo():
-    pic = f'<img src="/assets/img/logo.webp?v={VER}" alt="{BRAND}">' if (ROOT / "assets/img/logo.webp").exists() else f'{TRUCK}<span>Вывоз<b>Груз</b></span>'
-    return f'<a class="logo" href="/" aria-label="{BRAND} — на главную">{pic}</a>'
+    return f'<a class="logo" href="/" aria-label="{BRAND} — на главную">{MARK}<span>Вывоз Груз</span></a>'
 
 SCENE = json.loads((ROOT / "src/scene.json").read_text()); KARTA = json.loads((ROOT / "src/karta.json").read_text())
 def img3(n, ws, alt, sizes, wh, cls="", eager=False):
@@ -71,7 +70,7 @@ CARS_URL = "/gruzoperevozki/gruzoviki/"
 def cars_sec(link=True, cls="", short=False):
     return sec("Грузовики с тентом и без" if link else "Чем отличаются", cars(short), "Скажите, что везём, и мы подберём машину. Можно выбрать самому.", cls, ("Подробнее о грузовиках", CARS_URL) if link else None)
 
-NAV = [("/vyvoz-musora/", "Вывоз мусора"), ("/gruzoperevozki/", "Грузоперевозки"), ("/mezhgorod/", "Межгород"), ("/rajony/", "Районы"), ("/voprosy/", "Вопросы"), ("/kontakty/", "Контакты")]
+NAV = [("/vyvoz-musora/", "Вывоз мусора"), ("/gruzoperevozki/", "Грузоперевозки"), ("/mezhgorod/", "Межгород"), ("/rajony/", "Районы"), ("/sovety/", "Советы"), ("/voprosy/", "Вопросы"), ("/kontakty/", "Контакты")]
 
 def cta(cls=""):
     return f'''<div class="cta {cls}"><a class="btn btn-r" href="tel:{TEL}" data-ev="call" aria-label="Позвонить {PHONE_LOCAL}">{ic("phone")}<span>{PHONE_LOCAL}</span></a><a class="btn btn-w" href="{WA_URL()}" target="_blank" rel="noopener" data-ev="wa">{ic("wa")}<span>WhatsApp</span></a></div>'''
@@ -143,7 +142,7 @@ def page(url, title, desc, body, cur="", ld=(), crumbs=None, og=None, og_title=N
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>{E(title)}</title><meta name="description" content="{E(desc)}">
 <link rel="canonical" href="{full}"><meta name="robots" content="index,follow,max-image-preview:large">
-<meta name="theme-color" content="#13202d"><meta name="geo.region" content="{GEO_REGION}"><meta name="geo.placename" content="{CITY}">
+<meta name="theme-color" content="#ffffff"><meta name="geo.region" content="{GEO_REGION}"><meta name="geo.placename" content="{CITY}">
 <meta property="og:type" content="website"><meta property="og:locale" content="ru_KZ"><meta property="og:site_name" content="{BRAND}">
 <meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}"><meta property="og:url" content="{full}">
 <meta property="og:image" content="{SITE}/assets/img/og/{og}.jpg?v={VER}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
@@ -180,7 +179,7 @@ def cards(items, hub, exclude=None, mezh=False):
     n = li.count("<li>"); return f'<ul class="cd{" cd-2" if n in (2, 4) else " cd-5" if n == 5 else ""}">{li}</ul>'
 def both():
     return sec("Вывоз мусора", cards(MUSOR, "vyvoz-musora"), "Сами вынесем с этажа, загрузим и увезём на полигон.", "", ("Всё о вывозе мусора", "/vyvoz-musora/")) + \
-           sec("Грузоперевозки", cards(GRUZ, "gruzoperevozki", mezh=True), "Переезды, мебель, техника и любые грузы.", "sec-d", ("Всё о грузоперевозках", "/gruzoperevozki/"))
+           sec("Грузоперевозки", cards(GRUZ, "gruzoperevozki", mezh=True), "Переезды, мебель, техника и любые грузы.", "sec-l", ("Всё о грузоперевозках", "/gruzoperevozki/"))
 
 def builder(kind="musor"):
     """Заявка: собирает сообщение и открывает WhatsApp. Ничего не хранит."""
@@ -214,8 +213,9 @@ def routes(exclude=None, cls=""):
     li = "".join(f'<li><a href="/mezhgorod/karaganda-{s}/">{n}{ic("arrow")}</a></li>' for s, n, _ in ROUTES if s != exclude)
     return f'<ul class="rt{cls}">{li}</ul>'
 
+TOWN_A = {t["name"]: f'<a href="/rajony/{t["slug"]}/">{t["name"]}</a>' for t in TOWNS}
 def areas():
-    return f'<div class="ar"><h3>Все микрорайоны Караганды, районы имени Казыбек би и Алихана Бокейханова</h3><p>{", ".join(AREAS)}</p><h3>Города и посёлки рядом</h3><p>{", ".join(SUBURBS)}</p></div>'
+    return f'<div class="ar"><h3>Все микрорайоны Караганды, районы имени Казыбек би и Алихана Бокейханова</h3><p>{", ".join(AREAS)}</p><h3>Города и посёлки рядом</h3><p>{", ".join(TOWN_A.get(x, x) for x in SUBURBS)}</p></div>'
 
 def call_info():
     return '<dl class="ci">' + "".join(f'<div><dt>{t}</dt><dd>{d}</dd></div>' for t, d in CALL_INFO) + "</dl>"
@@ -254,7 +254,7 @@ def build_home():
 {wide("hero", f"Грузовик с вещами во дворе жилого дома {CITY_IN}")}
 {sec("Соберите заявку", builder(), "Адрес, этаж и дата уйдут в WhatsApp одним сообщением. Ответим с ценой.", "sp sec-l", hid="zayavka")}
 {sec("Межгород из Караганды", karta(), MEZH_SUB, "sec-m", link=("Подробнее о межгороде", "/mezhgorod/"))}
-{sec("Где работаем", areas(), "", "sp sec-d", link=("Подробнее о районах", "/rajony/"))}
+{sec("Где работаем", areas(), "", "sp sec-l", link=("Подробнее о районах", "/rajony/"))}
 {sec("Как работаем", steps(), "От звонка до чистого подъезда.", "sp")}
 {sec("Вопросы", faq_html(FAQ[:6]), "", "sp sec-w", link=("Все вопросы", "/voprosy/"))}
 {band()}"""
@@ -267,7 +267,7 @@ def hub(hub_slug, items, h1, lead, img, title, desc, stype, tone, kind, mezh=Fal
     lst = cards(items, hub_slug, mezh=mezh)
     body = f"""{ph(h1, lead, img, h1, tone)}
 {sec("Что вывозим" if hub_slug == "vyvoz-musora" else "Что перевозим", lst)}{cars_sec(cls="sec-w") if mezh else ""}{sec("Соберите заявку", builder(kind), "Отправьте в WhatsApp, ответим с ценой.", "sp sec-l")}
-{sec("Как работаем", steps(), "", "sp")}{sec("Что важно", why(), "", "sp sec-d")}{sec("Вопросы", faq_html(FAQ), "", "sp")}{band()}"""
+{sec("Как работаем", steps(), "", "sp")}{sec("Что важно", why(), "", "sp sec-l")}{sec("Вопросы", faq_html(FAQ), "", "sp")}{band()}"""
     write(url, page(url, title, desc, body, url, [ld_svc(h1, lead, url, stype), ld_faq(FAQ)], crumbs=[(url, h1.split(" в ")[0])], og_title=h1))
 
 def svc_page(hub_slug, s, items, stype, tone, kind, hub_name):
@@ -277,7 +277,7 @@ def svc_page(hub_slug, s, items, stype, tone, kind, hub_name):
     body = f"""{ph(s["name"], s["text"], art_of(s), s["name"], tone)}
 {sec("Что делаем", with_photo(ck(s["points"]), pic, s["name"]), "", "sp")}{cars_sec(cls="sec-w") if s["slug"] == "gazel" else ""}{sec("Соберите заявку", builder(kind), "Отправьте в WhatsApp, ответим с ценой.", "sp sec-l")}
 {sec("Как работаем", steps(), "", "sp")}{sec("Что сказать при звонке", call_info(), "Так быстрее назовём точную цену.", "sp sec-w")}{sec("Вопросы", faq_html(fq), "", "sp sec-w")}
-{sec("Другие услуги", cards(items, hub_slug, s["slug"], mezh=hub_slug == "gruzoperevozki"), "", "sec-d")}{band()}"""
+{sec("Другие услуги", cards(items, hub_slug, s["slug"], mezh=hub_slug == "gruzoperevozki"), "", "sec-l")}{band()}"""
     write(url, page(url, f'{s["name"]} — {BRAND}', f'{s["text"]} Цена до выезда. Тел. {PHONE_LOCAL}.', body, f"/{hub_slug}/",
                     [ld_svc(s["name"], s["text"], url, stype), ld_faq(fq)], crumbs=[(f"/{hub_slug}/", hub_name), (url, s["short"])], og_title=s["short"]))
 
@@ -295,7 +295,7 @@ def build_cars():
     fq = CARS_FAQ + FAQ[1:2] + FAQ[4:5]
     body = f"""{ph(h1, lead, "mezhgorod", "Грузовик с тентом")}
 {cars_sec(False)}{sec("Соберите заявку", builder("gruz"), "Выберите грузовик и отправьте в WhatsApp, ответим с ценой.", "sp sec-l")}
-{sec("Как работаем", steps(), "", "sp")}{sec("Вопросы", faq_html(fq), "", "sp sec-w")}{sec("Другие услуги", cards(GRUZ, "gruzoperevozki", mezh=True), "", "sec-d")}{band()}"""
+{sec("Как работаем", steps(), "", "sp")}{sec("Вопросы", faq_html(fq), "", "sp sec-w")}{sec("Другие услуги", cards(GRUZ, "gruzoperevozki", mezh=True), "", "sec-l")}{band()}"""
     write(CARS_URL, page(CARS_URL, f"Грузовик с тентом и без тента {CITY_IN} — {BRAND}", f"Грузовик с тентом {CITY_IN}: мебель, техника и коробки не промокнут. Без тента: мусор, стройматериалы, высокие грузы. Цена до выезда. Тел. {PHONE_LOCAL}.",
           body, "/gruzoperevozki/", [ld_svc(h1, lead, CARS_URL, "Грузоперевозки"), ld_faq(fq)], crumbs=[("/gruzoperevozki/", "Грузоперевозки"), (CARS_URL, "Грузовики")], og_title="Грузовики с тентом и без"))
 
@@ -317,9 +317,31 @@ def build_mezhgorod():
         body = f"""{ph(h1, lead, "mezhgorod", h1, "t-g")}
 {sec("Что перевозим", ck(["Квартирные и офисные переезды", "Мебель и бытовая техника", "Коробки и личные вещи", "Стройматериалы и оборудование", "Упаковка и крепление для дальней дороги", "Грузчики на погрузке и выгрузке"]), "", "sp")}
 {sec("Соберите заявку", builder("mezh"), "Укажите адреса и дату, ответим с ценой.", "sp sec-l")}{sec("Вопросы", faq_html(fq), "", "sp")}{sec("Другие направления", routes(slug), "", "sec-w")}{band()}"""
-        write(url, page(url, f"{h1}: переезд и доставка груза — {BRAND}", f"{lead} Тел. {PHONE_LOCAL}.", body, "/mezhgorod/",
+        write(url, page(url, f"{h1}: переезды и доставка", f"{lead} Тел. {PHONE_LOCAL}.", body, "/mezhgorod/",
                         [ld_svc(h1, lead, url, "Междугородние грузоперевозки", [{"@type": "City", "name": CITY}, {"@type": "City", "name": name}]), ld_faq(fq)],
                         crumbs=[("/mezhgorod/", "Межгород"), (url, f"Караганда — {name}")], og_title=f"Караганда — {name}"))
+
+def build_towns():
+    for t in TOWNS:
+        url = f'/rajony/{t["slug"]}/'; h1 = f'Вывоз мусора и грузоперевозки {t["in"]}'
+        fq = [(f'Приедете {t["to"]}?', t["road"] + " Дату и время согласуем при заказе."), (f'Можно ли перевезти вещи {t["from"]} в другой город?', "Да, возим по всему Казахстану. Назовите оба адреса и примерный объём, посчитаем цену до выезда.")] + CARS_FAQ[:1] + FAQ[1:3]
+        others = "".join(f'<li><a href="/rajony/{o["slug"]}/">{o["name"]}{ic("arrow")}</a></li>' for o in TOWNS if o is not t)
+        body = f"""{ph(h1, t["text"], "bort", h1)}
+{sec("Что делаем", ck(t["points"]), "", "sp")}{sec("Вывоз мусора", cards(MUSOR, "vyvoz-musora"), "", "sec-l")}{sec("Грузоперевозки", cards(GRUZ, "gruzoperevozki", mezh=True))}
+{sec("Соберите заявку", builder(), "Адрес, этаж и дата уйдут в WhatsApp одним сообщением.", "sp sec-l")}{sec("Вопросы", faq_html(fq), "", "sp")}{sec("Города рядом", f'<ul class="rt">{others}</ul>', "", "sec-w")}{band()}"""
+        write(url, page(url, f"{h1} — {BRAND}", f'{t["text"]} Тел. {PHONE_LOCAL}.', body, "/rajony/", [ld_svc(h1, t["text"], url, "Вывоз мусора и грузоперевозки", t["name"]), ld_faq(fq)], crumbs=[("/rajony/", "Районы"), (url, t["name"])], og_title=h1))
+
+def build_guides():
+    li = "".join(f'<li><a href="/sovety/{a["slug"]}/"><b>{NB(a["title"])}</b><span>{a["desc"]}</span>{ic("arrow")}</a></li>' for a in GUIDES)
+    lead = "Коротко и по делу: как подготовить вещи, мешки и адрес, чтобы погрузка прошла быстро и без лишних трат."
+    write("/sovety/", page("/sovety/", f"Советы: переезд и вывоз мусора {CITY_IN} — {BRAND}", lead, f'{ph("Советы перед заказом", lead, "gruzchiki")}{sec("Статьи", f'<ul class="gd">{li}</ul>')}{band()}', "/sovety/", crumbs=[("/sovety/", "Советы")], og_title="Советы перед заказом"))
+    for a in GUIDES:
+        url = f'/sovety/{a["slug"]}/'
+        txt = "".join(f"<h2>{h}</h2>" + "".join(f"<p>{x}</p>" for x in ps) for h, ps in a["body"])
+        ld = {"@context": "https://schema.org", "@type": "Article", "headline": a["title"], "description": a["desc"], "inLanguage": "ru", "datePublished": "2026-12-28", "dateModified": datetime.date.today().isoformat(), "mainEntityOfPage": SITE + url, "author": {"@id": SITE + "/#org"}, "publisher": {"@id": SITE + "/#org"}, "image": SITE + "/assets/img/og/home.jpg"}
+        rest = "".join(f'<li><a href="/sovety/{o["slug"]}/"><b>{NB(o["title"])}</b><span>{o["desc"]}</span>{ic("arrow")}</a></li>' for o in GUIDES if o is not a)
+        body = f'''{ph(a["title"], a["desc"], a["art"])}<section class="sec"><div class="wrap"><div class="prose">{txt}</div></div></section>{sec("Вопросы", faq_html(a["faq"]), "", "sp sec-l")}{sec("Читайте также", f'<ul class="gd">{rest}</ul>')}{band()}'''
+        write(url, page(url, f'{a["title"]} — {BRAND}', a["desc"], body, "/sovety/", [ld, ld_faq(a["faq"])], crumbs=[("/sovety/", "Советы"), (url, a["short"])], og_title=a["title"]))
 
 def build_misc():
     body = f"""{ph(f"Вывоз мусора и грузоперевозки по районам {CITY_GEN}", "Работаем по всей Караганде, в пригородах и городах области.")}
@@ -334,7 +356,7 @@ def build_misc():
 {f'<div><dt>Режим работы</dt><dd>{HOURS}</dd></div>' if HOURS else ""}<div><dt>Где работаем</dt><dd>{CITY}, {", ".join(SUBURBS)} и вся страна</dd></div></dl>"""
     body = f"""{ph("Контакты", "Звоните или пишите в WhatsApp. Фото или видео помогут сразу назвать цену.")}
 {sec("Связь", ct, "", "sp")}{sec("Соберите заявку", builder(), "", "sp sec-l")}{band()}"""
-    write("/kontakty/", page("/kontakty/", f"Контакты {BRAND}: вывоз мусора и грузоперевозки {CITY_IN} — {PHONE_LOCAL}", f"{BRAND}: {PHONE_LOCAL}, WhatsApp. Вывоз мусора и грузоперевозки {CITY_IN} и по Казахстану.", body, "/kontakty/", crumbs=[("/kontakty/", "Контакты")], og_title="Контакты"))
+    write("/kontakty/", page("/kontakty/", f"Контакты: вывоз мусора и грузоперевозки {CITY_IN} — {BRAND}", f"{BRAND}: {PHONE_LOCAL}, WhatsApp. Вывоз мусора и грузоперевозки {CITY_IN} и по Казахстану.", body, "/kontakty/", crumbs=[("/kontakty/", "Контакты")], og_title="Контакты"))
     S = [("Какие данные мы получаем", "Сайт не собирает персональные данные через формы. Конструктор заявки только составляет текст и открывает WhatsApp, на сервер ничего не отправляется. Если вы звоните или пишете в WhatsApp, мы видим номер телефона и ваши сообщения."),
          ("Зачем", "Чтобы связаться с вами, уточнить детали и выполнить заказ."),
          ("Аналитика", "Сайт может использовать сервисы веб-аналитики, которые собирают обезличенные данные о посещениях и нажатиях."),
@@ -388,14 +410,14 @@ def build_meta():
           "- Работают с компаниями, ОСИ, КСК и бригадами, выставляют счёт юрлицам",
           "", "## Вывоз мусора"] + [f"- [{s['short']}]({SITE}{URL_OF('vyvoz-musora', s)}): {s['text']}" for s in MUSOR] + \
          ["", "## Грузоперевозки"] + [f"- [{s['short']}]({SITE}{URL_OF('gruzoperevozki', s)}): {s['text']}" for s in GRUZ] + [f"- [{MEZHGOROD['short']}]({SITE}/mezhgorod/): {MEZHGOROD['text']}"] + \
-         ["", f"## Грузовики", f"Подробнее: {SITE}{CARS_URL}"] + [f"- {c['name']}. Что возим: {c['what']} Как грузим: {c['load']} Погода: {c['weather']}" for c in CARS] + ["", "## Межгород"] + [f"- [Караганда — {n}]({SITE}/mezhgorod/karaganda-{s}/)" for s, n, _ in ROUTES] + \
+         ["", f"## Грузовики", f"Подробнее: {SITE}{CARS_URL}"] + [f"- {c['name']}. Что возим: {c['what']} Как грузим: {c['load']} Погода: {c['weather']}" for c in CARS] + ["", "## Города области"] + [f"- [{t['name']}]({SITE}/rajony/{t['slug']}/): {t['text']}" for t in TOWNS] + ["", "## Советы"] + [f"- [{a['title']}]({SITE}/sovety/{a['slug']}/): {a['desc']}" for a in GUIDES] + ["", "## Межгород"] + [f"- [Караганда — {n}]({SITE}/mezhgorod/karaganda-{s}/)" for s, n, _ in ROUTES] + \
          ["", "## Как работают"] + [f"- {t}: {d}" for t, d in STEPS] + ["", "## Частые вопросы"] + [f"- {q} {a}" for q, a in FAQ]
     (DIST / "llms.txt").write_text("\n".join(ll) + "\n", encoding="utf-8")
     (DIST / "site.webmanifest").write_text(json.dumps({
         "id": "/", "name": f"{BRAND} — вывоз мусора и грузоперевозки", "short_name": BRAND, "lang": "ru",
         "description": f"Вывоз мусора и грузоперевозки {CITY_IN}: звонок, WhatsApp и заявка в одно касание.",
         "start_url": "/?source=app", "scope": "/", "display": "standalone", "orientation": "portrait",
-        "background_color": "#13202d", "theme_color": "#13202d", "categories": ["business", "utilities"],
+        "background_color": "#ffffff", "theme_color": "#ffffff", "categories": ["business", "utilities"],
         "icons": [{"src": f"/icon-192.png?v={VER}", "sizes": "192x192", "type": "image/png", "purpose": "any"},
                   {"src": f"/icon-512.png?v={VER}", "sizes": "512x512", "type": "image/png", "purpose": "any"},
                   {"src": f"/icon-maskable-512.png?v={VER}", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}],
@@ -418,7 +440,7 @@ def build_assets():
 if __name__ == "__main__":
     if DIST.exists(): shutil.rmtree(DIST)
     DIST.mkdir()
-    build_assets(); build_home(); build_services(); build_cars(); build_mezhgorod(); build_misc(); build_meta()
+    build_assets(); build_home(); build_services(); build_cars(); build_towns(); build_guides(); build_mezhgorod(); build_misc(); build_meta()
     import foto_tz
     (DIST / "foto").mkdir(); (DIST / "foto" / "index.html").write_text(foto_tz.render(), encoding="utf-8")
     (DIST / f"{INDEXNOW_KEY}.txt").write_text(INDEXNOW_KEY, encoding="utf-8")

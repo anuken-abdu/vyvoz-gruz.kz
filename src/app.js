@@ -1,4 +1,4 @@
-/* Вывоз-Груз: меню, «назад/наверх», онлайн-помощник, учёт звонков и WhatsApp в Google Ads */
+/* Вывоз Груз: меню, «назад/наверх», онлайн-помощник, учёт звонков и WhatsApp в Google Ads */
 (function () {
   "use strict";
   var $ = function (s, c) { return (c || document).querySelector(s); };
@@ -85,6 +85,7 @@
     if (bTop) bTop.hidden = y < 600;
     var end = y + window.innerHeight >= document.documentElement.scrollHeight - 160;
     body.classList.toggle("at-end", end && y > 300);
+    body.classList.toggle("top", y < 260);
   }
   window.addEventListener("scroll", function () { if (!tick) { tick = true; requestAnimationFrame(onScroll); } }, { passive: true });
   onScroll();
@@ -135,7 +136,7 @@
 
   function esc(s) { return s.replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
   function linkify(s) {
-    return esc(s).replace(/(\/(?:vyvoz-musora|gruzoperevozki|mezhgorod|rajony|voprosy|kontakty|prilozhenie)[a-z0-9\-\/]*)/g, function (u) { var n = (CFG.names || {})[u]; return '<a href="' + u + '">' + (n || u) + '</a>'; })
+    return esc(s).replace(/(\/(?:vyvoz-musora|gruzoperevozki|mezhgorod|rajony|sovety|voprosy|kontakty|prilozhenie)[a-z0-9\-\/]*)/g, function (u) { var n = (CFG.names || {})[u]; return '<a href="' + u + '">' + (n || u) + '</a>'; })
       .replace(/(8 708 825 56 90)/g, '<a href="tel:' + CFG.tel + '" data-ev="call">$1</a>');
   }
   function add(role, text) {

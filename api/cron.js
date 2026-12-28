@@ -6,7 +6,7 @@ const crypto = require("crypto");
 const L = require("./_lib");
 
 const CITY = process.env.WEATHER_CITY || "Караганда";
-const LAT = 50.28, LON = 57.17;
+const LAT = 49.80, LON = 73.09;
 const eq = (a, b) => { const x = Buffer.from(String(a)), y = Buffer.from(String(b)); return x.length === y.length && crypto.timingSafeEqual(x, y); };
 const deg = (v) => (v > 0 ? "+" : v < 0 ? "−" : "") + Math.abs(Math.round(v)) + "°";
 

@@ -154,7 +154,7 @@ async function setup(req) {
   out.webhook = (await tg("setWebhook", { url: hook, secret_token: secret(), allowed_updates: ["message", "callback_query"], drop_pending_updates: false })).ok;
   out.commands = (await tg("setMyCommands", { commands: COMMANDS })).ok;
   out.menu = (await tg("setChatMenuButton", { menu_button: { type: "web_app", text: "Статистика", web_app: { url: PANEL } } })).ok;
-  out.name = (await tg("setMyName", { name: "Вывоз-Груз | Отчёты сайта" })).ok;
+  out.name = (await tg("setMyName", { name: "Вывоз Груз | Отчёты сайта" })).ok;
   out.short = (await tg("setMyShortDescription", { short_description: "Отчёты сайта vyvoz-gruz.kz: посетители, звонки, WhatsApp и статистика" })).ok;
   out.desc = (await tg("setMyDescription", { description: "Бот отчётов сайта vyvoz-gruz.kz.\n\nСразу сообщает о новых посетителях сайта, нажатиях «Позвонить», WhatsApp и чате с мастером: устройство, город и откуда пришёл клиент.\n\nКнопки показывают статистику за сегодня, вчера, неделю и месяц.\n\nНажмите «Старт» и отправьте пароль от панели статистики." })).ok;
   try {

@@ -29,17 +29,17 @@ def mat(name, color, rough=.5, metal=0, coat=0, emit=0, vary=None, bump=None, st
     return m
 M = dict(
   white=mat("white", "#eef0f1", .28, coat=.5), enamel=mat("enamel", "#f1f2f1", .2, coat=.6), dark=mat("dark", "#15181d", .55), rubber=mat("rubber", "#17181a", .85, bump=(60, .15)),
-  glass=mat("glass", "#101820", .06, coat=1), steel=mat("steel", "#aeb4ba", .32, 1), chass=mat("chass", "#23272d", .6), orange=mat("orange", "#f07a12", .38, coat=.3, vary=("#de6a08", 3)),
-  plank=mat("plank", "#b98a57", .7, vary=("#8d6238", 2.2), stretch=(1, 9, 9), bump=(9, .3)), oak=mat("oak", "#a9733f", .45, vary=("#7f5029", 1.8), stretch=(9, 9, 1), coat=.15),
-  oak2=mat("oak2", "#8a5a2f", .5, vary=("#6b431f", 1.8), stretch=(9, 9, 1)), kraft=mat("kraft", "#c1935c", .8, vary=("#b08350", 3), bump=(40, .08)), tape=mat("tape", "#dcc39a", .35, coat=.4),
-  bag=mat("bag", "#e6e6e1", .62, vary=("#d3d3cc", 5), bump=(90, .35)), tie=mat("tie", "#f07a12", .6), fabric=mat("fabric", "#4b6480", .95, vary=("#415873", 12), bump=(140, .5)), fabric2=mat("fabric2", "#5a748f", .95, vary=("#4e6780", 12), bump=(140, .5)),
-  asphalt=mat("asphalt", "#474d55", .92, vary=("#3b4148", 9), bump=(70, .5)), paver=mat("paver", "#8b939b", .88, vary=("#7a828b", 4), bump=(40, .3)), curb=mat("curb", "#b4bac0", .85, bump=(30, .3)),
-  soil=mat("soil", "#4a3a2e", .95, vary=("#362a21", 4), bump=(12, .8)), panel=mat("panel", "#9fb0c1", .85, vary=("#8fa1b3", 2.4), bump=(60, .35)), seam=mat("seam", "#5c6b7b", .9), plinth=mat("plinth", "#4c5a69", .9, bump=(40, .4)),
-  win=mat("win", "#ffd9a0", .5, emit=2.2), wind=mat("wind", "#1c2a3a", .12, coat=1), frame=mat("frame", "#e9edf0", .4), door=mat("door", "#5b3a26", .5, vary=("#45291a", 3), stretch=(8, 8, 1)),
-  bark=mat("bark", "#6b4c33", .9, vary=("#4a3322", 6), bump=(20, .6)), leaf=mat("leaf", "#6d8a44", .7, vary=("#4f6d30", 6)), leafy=mat("leafy", "#c08a35", .75, vary=("#93702c", 5)), cutw=mat("cutw", "#d9b583", .7),
-  brick=mat("brick", "#a4583f", .88, vary=("#854231", 5), bump=(30, .4)), concrete=mat("concrete", "#a3a8ad", .9, vary=("#8b9197", 5), bump=(20, .5)), light=mat("light", "#fff3dc", .2, emit=1.2), red=mat("red", "#b3261a", .3, coat=.5), line=mat("line", "#f3f4f2", .7),
-  orange2=mat("orange2", "#ee7510", .4, coat=.2), steppe=mat("steppe", "#34495d", .9, vary=("#2a3d50", .9), bump=(26, .35)),
-  tarp=mat("tarp", "#23405f", .55, vary=("#1d3753", 2), bump=(3, .25)), blackp=mat("blackp", "#22262b", .45), screen=mat("screen", "#0d1218", .08, coat=1), green=mat("green", "#4d6b3a", .85, vary=("#3d5a2c", 8)))
+  glass=mat("glass", "#101820", .06, coat=1), steel=mat("steel", "#aeb4ba", .32, 1), chass=mat("chass", "#23272d", .6), orange=mat("orange", "#e67400", .34, coat=.35),
+  plank=mat("plank", "#cfa877", .6, vary=("#b98f5e", 2.2), stretch=(1, 9, 9), bump=(9, .12)), oak=mat("oak", "#c79a68", .45, vary=("#b28250", 1.8), stretch=(9, 9, 1), coat=.15),
+  oak2=mat("oak2", "#a97a4a", .5, vary=("#946638", 1.8), stretch=(9, 9, 1)), kraft=mat("kraft", "#d2a673", .8), tape=mat("tape", "#dcc39a", .35, coat=.4),
+  bag=mat("bag", "#f4f5f3", .55, bump=(120, .12)), tie=mat("tie", "#f07a12", .6), fabric=mat("fabric", "#5f7f9f", .95, bump=(140, .35)), fabric2=mat("fabric2", "#7393b1", .95, bump=(140, .35)),
+  asphalt=mat("asphalt", "#dfe4e8", .85, vary=("#d6dce1", 3)), paver=mat("paver", "#eef1f3", .8), curb=mat("curb", "#f7f8f9", .7),
+  soil=mat("soil", "#ffffff", .7), panel=mat("panel", "#f4f6f7", .6), seam=mat("seam", "#d3dade", .8), plinth=mat("plinth", "#24384b", .55),
+  win=mat("win", "#ffd9a0", .5, emit=2.2), wind=mat("wind", "#7fa6c4", .08, coat=1, vary=("#a9c9df", .35)), frame=mat("frame", "#24384b", .35, coat=.3), door=mat("door", "#24384b", .3, coat=.6),
+  bark=mat("bark", "#8a6a4d", .85, vary=("#70533a", 6), bump=(20, .4)), leaf=mat("leaf", "#7fa653", .65, vary=("#628c3b", 5)), leafy=mat("leafy", "#c08a35", .75, vary=("#93702c", 5)), cutw=mat("cutw", "#d9b583", .7),
+  brick=mat("brick", "#c9734f", .8, vary=("#b9643f", 5), bump=(30, .2)), concrete=mat("concrete", "#c3c9ce", .85, vary=("#b6bdc3", 4)), light=mat("light", "#fff3dc", .2, emit=1.2), red=mat("red", "#b3261a", .3, coat=.5), line=mat("line", "#f3f4f2", .7),
+  orange2=mat("orange2", "#e67400", .4, coat=.2), steppe=mat("steppe", "#e3e9ee", .8),
+  tarp=mat("tarp", "#1d3650", .42, coat=.12), blackp=mat("blackp", "#22262b", .45), screen=mat("screen", "#0d1218", .08, coat=1), green=mat("green", "#8fb562", .85, vary=("#7ba34f", 9), bump=(160, .6)))
 
 # ---------- формы ----------
 def link(me, m, name="o", smooth=False, bevel=0, seg=3):
@@ -166,11 +166,26 @@ def bed(g, open_side=True, tarp=False, boards=True):
         for k in range(18): cyl(g, x0 + .1 + k * (L - .15) / 17, -w / 2 - .035, z + h + .06, .016, .01, "steel", rx=90, n=12, bevel=0)
 
 # ---------- вещи: начало координат в центре низа ----------
-def bags(g, n=7, seed=1):
-    r = random.Random(seed); P = [(-.33, -.2, 0), (.05, -.24, 0), (.4, -.18, 0), (-.18, .16, 0), (.24, .18, 0), (-.08, -.04, .3), (.27, -.02, .3)]
-    for i, (x, y, z) in enumerate(P[:n]):
-        q = r.uniform(-24, 24); soft(g, x, y, z, .46, .43, .4, "bag", 2.5, .06, seed * 11 + i, rz=q, ry=r.uniform(-7, 7), fr=3.4)
-        soft(g, x + .01, y, z + .37, .12, .11, .13, "bag", 2.2, .25, i + 40, rz=q, n=4); torus(g, x + .01, y, z + .39, .038, .012, "tie", rx=0)
+def sack(g, x, y, z, seed=0, k=1.0, rz=0):   # гладкий мешок: корпус, горловина, завязка
+    prof = [(0, 0), (.155, .0), (.2, .03), (.215, .12), (.21, .25), (.19, .36), (.14, .445), (.07, .485), (.045, .505), (.05, .53), (.085, .575), (.075, .6), (0, .585)]
+    N, v, f = 56, [], []
+    pts = []
+    for i in range(len(prof) - 1):
+        for t in range(6):
+            p0, p1, p2, p3 = prof[max(0, i-1)], prof[i], prof[i+1], prof[min(len(prof)-1, i+2)]; u = t / 6
+            pts.append(tuple(.5 * (2*p1[q] + (p2[q]-p0[q])*u + (2*p0[q]-5*p1[q]+4*p2[q]-p3[q])*u*u + (3*p1[q]-p0[q]-3*p2[q]+p3[q])*u**3) for q in (0, 1)))
+    pts.append(prof[-1])
+    for r, z0 in pts:
+        for j in range(N):
+            a = 2 * math.pi * j / N; w = min(1, max(0, (z0 - .3) / .15)) * (1 if z0 < .56 else .8)
+            rr = max(r, .0005) * (1 + .055 * w * math.sin(9 * a + seed) + .02 * math.sin(3 * a + seed * 2.1)); sq = 1 - .1 * max(0, math.cos(4 * a)) * (1 - w) * .4
+            v.append((rr * math.cos(a) * sq * k, rr * math.sin(a) * sq * k * .92, max(0, z0) * k))
+    for i in range(len(pts) - 1):
+        for j in range(N): f.append((i*N+j, i*N+(j+1) % N, (i+1)*N+(j+1) % N, (i+1)*N+j))
+    g.put(mesh(v, f, "bag", smooth=True), x, y, z, rz=rz); torus(g, x, y, z + .507 * k, .05 * k, .013 * k, "tie", rx=0)
+def bags(g, n=6, seed=1):
+    P = [(-.44, -.22), (0, -.22), (.44, -.22), (-.44, .22), (0, .22), (.44, .22)]
+    for i, (x, y) in enumerate(P[:n]): sack(g, x, y, 0, seed * 3 + i * 1.7, 1, (i * 37 + seed * 11) % 90)
 def sofa(g):
     w = 1.78
     box(g, 0, 0, .1, w, .84, .2, "fabric", .05); soft(g, 0, .3, .22, w - .06, .3, .62, "fabric", 7, .012, 1)
@@ -218,31 +233,33 @@ ITEMS = {  # имя: (функция, место во дворе, место в 
   "shkaf": (wardrobe, (-4.62, .95, 0, 0), (-1.42, .64, .92)), "holodilnik": (fridge, (-3.72, 1.0, 0, 0), (-.42, .6, .92)),
   "korobki": (boxes, (1.62, -2.3, 0, 0), (-2.42, .6, .92)), "stiralka": (washer, (-1.0, -2.25, 0, 0), (-3.06, .62, .92)),
   "divan": (sofa, (-2.55, -2.1, 0, 0), (-1.02, -.42, .92)), "meshki": (bags, (.35, -2.2, 0, 0), (-2.45, -.42, .92)), "vetki": (branches, (-4.75, -1.25, 0, 0), (-3.18, -.4, .92))}
+def tree(g, x, y, h=1.5, r=.52, seed=1):
+    cyl(g, x, y, h * .3, .045, h * .62, "bark", r2=.03)
+    for i, (dx, dy, dz, k) in enumerate(((0, 0, 0, 1), (.24, -.12, -.16, .66), (-.24, .06, -.12, .7), (.05, .1, .3, .68))): soft(g, x + dx * r / .5, y + dy * r / .5, h * .62 + dz * r / .5, r * 2 * k, r * 2 * k, r * 1.9 * k, "leaf", 2, .1, seed * 5 + i, fr=4.5, n=5)
 def yard():
     g = G(); X0, X1, Y0, Y1 = -5.6, 2.9, -3.1, 2.0
-    def slab(x0, x1, y0, y1, z0, z1, m, bv=.01): return box(g, (x0+x1)/2, (y0+y1)/2, z0, x1-x0, y1-y0, z1-z0, m, bv)
-    slab(X0, X1, Y0, Y1, -.62, -.2, "soil", .03); slab(X0, X1, Y0, Y1, -.2, -.1, "concrete"); slab(X0, X1, Y0, 1.25, -.1, 0, "asphalt")
-    # тротуар у дома из плитки
-    slab(X0, X1, 1.25, 1.36, -.1, .09, "curb", .015); slab(X0, X1, 1.36, Y1, -.1, .06, "paver", 0)
-    for i in range(int((X1 - X0) / .3)): slab(X0 + .3*i + .005, X0 + .3*i + .295, 1.37, 1.68, .06, .075, "paver", .006); slab(X0 + .3*i + .155, min(X1, X0 + .3*i + .445), 1.69, Y1, .06, .075, "paver", .006)
-    # разметка стоянки
-    for x in (-3.75, 2.3): slab(x, x + .1, -1.45, 1.2, 0, .004, "line", 0)
-    slab(-3.75, 2.4, -1.55, -1.45, 0, .004, "line", 0)
-    # панельный дом: цоколь, панели со швами, окна, подъезд
-    y = Y1; H = 3.15; slab(X0, X1, y, y + .34, -.1, .62, "plinth", .01); D = -4.15; PW = 1.7
-    n = 5
-    for i in range(n):
-        a, b = X0 + i * PW, X0 + (i + 1) * PW; slab(a + .012, b - .012, y + .02, y + .34, .632, H, "panel", .012)
-    slab(X0, X1, y + .05, y + .33, .6, H - .01, "seam", 0)
-    def window(cx, lit, w=1.05, h=1.15, z=1.35):
-        slab(cx - w/2, cx + w/2, y - .012, y + .04, z, z + h, "frame", .01)
-        for k in (0, 1): slab(cx - w/2 + .05 + k*(w/2 - .015), cx - .035 + k*(w/2 - .015), y - .02, y + .02, z + .05, z + h - .05, "win" if lit else "wind", .004)
-        slab(cx - w/2 - .05, cx + w/2 + .05, y - .1, y + .04, z - .045, z, "frame", .01)
-    window(X0 + 2.5 * PW, True); window(X0 + 3.5 * PW, False); window(X0 + 4.5 * PW, True)
-    slab(D - .62, D + .62, y - .03, y + .1, .06, 2.32, "plinth", .015); slab(D - .5, D + .5, y - .06, y + .06, .08, 2.2, "door", .012); slab(D - .008, D + .008, y - .07, y, .1, 2.18, "dark", 0)
-    for s in (-1, 1): slab(D + s*.25 - .13, D + s*.25 + .13, y - .075, y, 1.25, 1.95, "win", .01); tube(g, [(D + s*.05, y - .1, .95), (D + s*.05, y - .1, 1.2)], .014, "steel")
-    slab(D - .95, D + .95, y - 1.0, y + .05, 2.5, 2.62, "concrete", .02); slab(D - .95, D + .95, y - 1.005, y - .98, 2.5, 2.62, "orange", .004); slab(D - .1, D + .1, y - .35, y - .15, 2.44, 2.5, "light", .02)
-    slab(D - .95, D + .95, 1.38, Y1, .06, .16, "concrete", .015)
+    def slab(x0, x1, y0, y1, z0, z1, m, bv=.01, seg=3): return box(g, (x0+x1)/2, (y0+y1)/2, z0, x1-x0, y1-y0, z1-z0, m, bv, seg=seg)
+    slab(X0, X1, Y0, Y1 + .34, -.34, -.03, "soil", .05); slab(X0 + .02, X1 - .02, Y0 + .02, 1.2, -.05, -.006, "seam", 0)
+    # крупная ровная плитка
+    nx, ny = 10, 5; w, d = (X1 - X0 - .04) / nx, (1.2 - Y0 - .02) / ny
+    for i in range(nx):
+        for j in range(ny): x = X0 + .02 + i * w; y = Y0 + .02 + j * d; slab(x + .006, x + w - .006, y + .006, y + d - .006, -.03, 0, "asphalt", .005, 2)
+    # газон вдоль дома и дорожка к двери
+    D = -4.1
+    slab(X0, X1, 1.2, 1.28, -.05, .06, "curb", .015); slab(D + .8, X1 - .02, 1.28, Y1, -.05, .045, "green", .01); slab(X0 + .02, D - .8, 1.28, Y1, -.05, .045, "green", .01); slab(D - .8, D + .8, 1.28, Y1, -.05, .07, "paver", .01)
+    for x, sd in ((-2.55, 1), (-.85, 4)): soft(g, x, 1.66, .03, .62, .5, .42, "leaf", 2.4, .1, sd, fr=4)
+    # современный дом: гладкий фасад, большие окна
+    y = Y1; H = 3.3
+    slab(X0, X1, y, y + .34, -.05, H, "panel", .03); slab(X0 - .0, X1 + .0, y - .02, y + .36, H - .16, H + .02, "plinth", .015)
+    def window(x0, x1, z0=.55, z1=2.75, k=2):
+        slab(x0, x1, y - .03, y + .05, z0, z1, "frame", .01); n = (x1 - x0 - .06) / k
+        for q in range(k): slab(x0 + .05 + q * n, x0 + .01 + (q + 1) * n, y - .045, y, z0 + .05, z1 - .05, "wind", .004)
+    window(-2.75, -1.15); window(-.55, 1.05); window(1.6, 2.6, k=1)
+    # вход
+    slab(D - .72, D + .72, y - .035, y + .05, .07, 2.55, "door", .012)
+    for q in (-1, 1): slab(D + q * .335 - .3, D + q * .335 + .3, y - .06, y, .13, 2.48, "wind", .004); tube(g, [(D + q * .07, y - .12, .85), (D + q * .07, y - .12, 1.45)], .016, "steel")
+    slab(D - 1.0, D + 1.0, y - .8, y + .05, 2.72, 2.84, "plinth", .02); slab(D - .95, D + .95, y - .802, y - .79, 2.745, 2.815, "orange", .004)
+    tree(g, 2.25, 1.62, 1.75, .46, 2)
 def bricks(g, x=0, y=0, nx=4, ny=2, nz=5):
     for k in range(nz):
         for i in range(nx):
@@ -290,7 +307,7 @@ SVC = {  # картинка услуги: (масштаб, центр кадра
   "vyvoz-mebeli": (4.1, (.15, 1.0), lambda: (wardrobe(G(-.75, .75)), sofa(G(.15, -.55, 0, 4)))),
   "vyvoz-hlama": (3.6, (.2, .62), lambda: (boxes(G(-.75, .1)), tyres(G(.15, .35), n=4), chair(G(.9, .1, 0, -35)), bags(G(.15, -.85), 3, 8))),
   "sadovyj-musor": (4.1, (.15, .92), lambda: (branches(G(-.7, .45), 13, 6, 1.5), logs(G(.55, .2, 0, 20)), bags(G(.05, -.85), 5, 9))),
-  "demontazh": (4.0, (.2, 1.0), lambda: (box(G(), -.15, .62, 0, 2.5, .07, .06, "concrete"), olddoor(G(), -.75, .3), olddoor(G(), -.35, .12, -6), rubble(G(.7, -.25), 26, .75), bricks(G(-.5, -.75, 0, -8), nx=5))),
+  "demontazh": (4.0, (.2, 1.0), lambda: (box(G(), -.15, .62, 0, 2.5, .07, .06, "concrete"), olddoor(G(), -.75, .3), olddoor(G(), -.35, .12, -6), planks(G(.95, .1, 0, 0), 0, 0, 0, 1.5, 4, 5), bricks(G(-.35, -.8, 0, -8), nx=5))),
   "tehnika": (3.8, (.2, .92), lambda: (fridge(G(-.75, .3, 0, 0)), stove(G(.08, .2)), washer(G(.85, -.1)))),
   "gazel": (6.9, (-.55, .75), lambda: truck()),
   "pereezd": (6.9, (-.55, 1.05), lambda: (truck(), [f(G(*b)) for k, (f, a, b) in ITEMS.items() if k not in ("vetki", "meshki")], boxes(G(-2.35, -.5, .92, 20)), carton(G(), -3.0, -.5, .92, .5, .5, .42, 6))),
@@ -303,7 +320,7 @@ SVC = {  # картинка услуги: (масштаб, центр кадра
 def planks(g, x, y, z, L=3.1, nx=6, nz=6, m="plank"):
     for i in range(nx):
         for k in range(nz): box(g, x + rnd.uniform(-.05, .05), y + (i - (nx - 1) / 2) * .125, z + .07 + k * .052, L + rnd.uniform(-.04, .04), .118, .046, m, .005)
-    for q in (-1.1, 0, 1.1): box(g, x + q, y, z, .08, nx * .125, .07, "oak2", .006)
+    for q in (-L * .36, 0, L * .36): box(g, x + q, y, z, .08, nx * .125, .07, "oak2", .006)
 def pallet(g, x, y, z, nx=4, ny=3, nz=5, m="concrete"):
     for q in (-.36, 0, .36): box(g, x, y + q, z, .82, .09, .09, "plank", .006)
     for q in range(6): box(g, x - .37 + q * .148, y, z + .09, .11, .82, .022, "plank", .004)
@@ -337,17 +354,17 @@ def camera(scale, center, aspect):
     o.matrix_world = Matrix((r, u, d)).transposed().to_4x4(); o.location = r * center[0] + u * center[1] + d * 30; sc.camera = o
     sc.render.resolution_x = W; sc.render.resolution_y = round(W / aspect); return r, u
 def lights(strength=1.0):
-    w = bpy.data.worlds.new("w"); sc.world = w; w.use_nodes = True; bg = next(n for n in w.node_tree.nodes if n.type == "BACKGROUND"); bg.inputs[0].default_value = lin("#b9cbe0"); bg.inputs[1].default_value = .62 * strength
-    s = bpy.data.lights.new("s", "SUN"); s.energy = 3.6 * strength; s.angle = math.radians(9); s.color = lin("#ffe7c8")[:3]; o = bpy.data.objects.new("s", s); col.objects.link(o); o.rotation_euler = (math.radians(44), math.radians(8), math.radians(-34))
+    w = bpy.data.worlds.new("w"); sc.world = w; w.use_nodes = True; bg = next(n for n in w.node_tree.nodes if n.type == "BACKGROUND"); bg.inputs[0].default_value = lin("#b9cbe0"); bg.inputs[1].default_value = .95 * strength
+    s = bpy.data.lights.new("s", "SUN"); s.energy = 3.0 * strength; s.angle = math.radians(16); s.color = lin("#ffe7c8")[:3]; o = bpy.data.objects.new("s", s); col.objects.link(o); o.rotation_euler = (math.radians(44), math.radians(8), math.radians(-34))
     f = bpy.data.lights.new("f", "SUN"); f.energy = .8 * strength; f.angle = 1.2; f.color = lin("#a9c8ff")[:3]; o = bpy.data.objects.new("f", f); col.objects.link(o); o.rotation_euler = (math.radians(62), 0, math.radians(70))
 def plane(v): p = mesh(v, [(0, 1, 2, 3)], "concrete"); p.is_shadow_catcher = True
 def catcher(x, y, z=0):
     p = mesh([(x-6, y-6, z), (x+6, y-6, z), (x+6, y+6, z), (x-6, y+6, z)], [(0, 1, 2, 3)], "concrete"); p.is_shadow_catcher = True
 def render(name):
     sc.render.engine = "CYCLES"; c = sc.cycles; c.samples = SPP; c.use_denoising = True; c.max_bounces = 6; c.use_adaptive_sampling = True; c.adaptive_threshold = .02
-    sc.render.film_transparent = True; sc.view_settings.view_transform = "AgX"; sc.view_settings.look = "AgX - Medium High Contrast"; sc.view_settings.exposure = .55
+    sc.render.film_transparent = True; sc.view_settings.view_transform = "AgX"; sc.view_settings.look = "AgX - Medium High Contrast"; sc.view_settings.exposure = .48
     sc.render.image_settings.file_format = "PNG"; sc.render.image_settings.color_mode = "RGBA"; sc.render.filepath = f"{OUT}/{name}.png"; bpy.ops.render.render(write_still=True)
-SCALE, CENTER, ASP = 10.1, (-1.22, 1.12), 1.36
+SCALE, CENTER, ASP = 10.25, (-1.37, 1.44), 1.42
 if WHAT == "map":   # перевод мировых координат в проценты кадра
     r = (math.cos(A), math.sin(A), 0); d = (math.sin(A)*math.cos(EL), -math.cos(A)*math.cos(EL), math.sin(EL)); u = Vector(d).cross(Vector(r)); res = {}
     for k, (_, a, b) in ITEMS.items():
@@ -374,7 +391,7 @@ elif WHAT.startswith("item:"):   # -a: во дворе (машина вырез�
 elif WHAT == "karta":   # плита Казахстана с дорогами из Караганды: tools/kz.json
     D = json.load(open(sys.argv[5])); A, EL = math.radians(6), math.radians(52); camera(D["scale"], D["center"], D["asp"]); g = G()
     prism0 = lambda ring, z0, z1, m, bv: g.put(mesh([(x, y, z0) for x, y in ring] + [(x, y, z1) for x, y in ring], [tuple(range(len(ring))), tuple(range(2*len(ring)-1, len(ring)-1, -1))] + [(i, (i+1) % len(ring), (i+1) % len(ring) + len(ring), i + len(ring)) for i in range(len(ring))], m, bevel=bv))
-    prism0(D["ring"], -.32, -.1, "soil", 0); prism0(D["ring"], -.1, 0, "curb", 0); prism0(D["ring"], 0, .035, "steppe", 0)
+    prism0(D["ring"], -.3, .0, "tarp", 0); prism0(D["ring"], 0, .035, "steppe", 0)
     for r in D["roads"]:
         tube(g, [(x, y, .036) for x, y in r], .028, "orange2")
     x, y = D["home"]; cyl(g, x, y, .05, .15, .05, "orange2"); cyl(g, x, y, .075, .075, .06, "line")

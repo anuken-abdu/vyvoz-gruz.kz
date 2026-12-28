@@ -59,6 +59,46 @@
   "gruzoperevozki-gruzoviki",
   "Грузовики с тентом и без"
  ],
+ "/rajony/temirtau/": [
+  "rajony-temirtau",
+  "Вывоз мусора и грузоперевозки в Темиртау"
+ ],
+ "/rajony/saran/": [
+  "rajony-saran",
+  "Вывоз мусора и грузоперевозки в Сарани"
+ ],
+ "/rajony/shahtinsk/": [
+  "rajony-shahtinsk",
+  "Вывоз мусора и грузоперевозки в Шахтинске"
+ ],
+ "/rajony/abaj/": [
+  "rajony-abaj",
+  "Вывоз мусора и грузоперевозки в Абае"
+ ],
+ "/rajony/topar/": [
+  "rajony-topar",
+  "Вывоз мусора и грузоперевозки в Топаре"
+ ],
+ "/rajony/dolinka/": [
+  "rajony-dolinka",
+  "Вывоз мусора и грузоперевозки в Долинке"
+ ],
+ "/sovety/": [
+  "sovety",
+  "Советы перед заказом"
+ ],
+ "/sovety/kak-podgotovitsya-k-pereezdu/": [
+  "sovety-kak-podgotovitsya-k-pereezdu",
+  "Как подготовиться к переезду"
+ ],
+ "/sovety/kak-podgotovit-stroitelnyj-musor/": [
+  "sovety-kak-podgotovit-stroitelnyj-musor",
+  "Как подготовить строительный мусор к вывозу"
+ ],
+ "/sovety/gruzovik-s-tentom-ili-bez/": [
+  "sovety-gruzovik-s-tentom-ili-bez",
+  "Грузовик с тентом или без: что выбрать"
+ ],
  "/mezhgorod/": [
   "mezhgorod",
   "Межгород по Казахстану"
