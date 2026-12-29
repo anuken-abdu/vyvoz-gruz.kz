@@ -1,5 +1,5 @@
 // Telegram-бот отчётов vyvoz-gruz.kz: кнопки со статистикой сайта.
-// POST — обновления от Telegram (вебхук с секретом). GET ?setup=1&key=ПАРОЛЬ_ПАНЕЛИ — настройка бота: вебхук, кнопки, команды, описание, аватар.
+// POST — обновления от Telegram (вебхук с секретом). POST с заголовком x-stats-key (кнопка «Подключить бота» в панели) — настройка бота: вебхук, кнопки, команды, описание, аватар.
 const crypto = require("crypto");
 const { hasDB, redis, chats, addChat, delChat, tg, day, PANEL } = require("./_lib");
 
@@ -73,7 +73,7 @@ async function last() {
   if (!r) return NO_DB;
   const ev = (r[0] || []).map((x) => { try { return JSON.parse(x); } catch (e) { return null; } }).filter(Boolean);
   if (!ev.length) return "Визитов пока не было.";
-  const tm = (ts) => new Date(ts).toLocaleString("ru-RU", { timeZone: "Asia/Aqtobe", day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" });
+  const tm = (ts) => new Date(ts).toLocaleString("ru-RU", { timeZone: "Asia/Almaty", day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" });
   return ["<b>Последние визиты</b>", ""].concat(ev.map((e) =>
     `<b>${tm(e.ts)}</b>  ${LABEL[e.t] || e.t}\n${esc([e.dev, e.city].filter(Boolean).join(", "))}\n${esc(e.src)}, страница ${esc(e.p)}${e.n > 1 ? `, ${e.n}-й визит` : ""}`
   ).join("\n\n")).join("\n");
@@ -140,7 +140,9 @@ async function onUpdate(u) {
 }
 
 async function setup(req) {
-  const out = {};
+  const me = await tg("getMe", {});
+  if (!me || !me.ok) return { ok: false, error: "token" };
+  const out = { ok: true, username: me.result.username };
   // кто уже писал боту до включения вебхука: подключаем их, чтобы отчёты не прервались
   const up = await tg("getUpdates", { limit: 100 });
   const found = new Set();
@@ -149,16 +151,15 @@ async function setup(req) {
   if (r0 && r0[0]) found.add(String(r0[0]));
   out.chats = [...found];
   for (const c of found) await addChat(c);
-  const host = req.headers["x-forwarded-host"] || req.headers.host;
-  const hook = `https://${/vercel\.app$/.test(host) ? host : "vyvoz-gruz.vercel.app"}/api/tg/`;
+  const hook = SITE + "/api/tg/";
   out.webhook = (await tg("setWebhook", { url: hook, secret_token: secret(), allowed_updates: ["message", "callback_query"], drop_pending_updates: false })).ok;
   out.commands = (await tg("setMyCommands", { commands: COMMANDS })).ok;
   out.menu = (await tg("setChatMenuButton", { menu_button: { type: "web_app", text: "Статистика", web_app: { url: PANEL } } })).ok;
   out.name = (await tg("setMyName", { name: "Вывоз Груз | Отчёты сайта" })).ok;
   out.short = (await tg("setMyShortDescription", { short_description: "Отчёты сайта vyvoz-gruz.kz: посетители, звонки, WhatsApp и статистика" })).ok;
-  out.desc = (await tg("setMyDescription", { description: "Бот отчётов сайта vyvoz-gruz.kz.\n\nСразу сообщает о новых посетителях сайта, нажатиях «Позвонить», WhatsApp и чате с мастером: устройство, город и откуда пришёл клиент.\n\nКнопки показывают статистику за сегодня, вчера, неделю и месяц.\n\nНажмите «Старт» и отправьте пароль от панели статистики." })).ok;
+  out.desc = (await tg("setMyDescription", { description: "Бот отчётов сайта vyvoz-gruz.kz.\n\nСразу сообщает о новых посетителях сайта, нажатиях «Позвонить», WhatsApp и чате с диспетчером: устройство, город и откуда пришёл клиент.\n\nКнопки показывают статистику за сегодня, вчера, неделю и месяц.\n\nНажмите «Старт» и отправьте пароль от панели статистики." })).ok;
   try {
-    const img = await fetch("https://vyvoz-gruz.vercel.app/assets/img/bot.jpg").then((r) => r.arrayBuffer());
+    const img = await fetch(SITE + "/assets/img/bot.jpg").then((r) => r.arrayBuffer());
     const fd = new FormData();
     fd.append("photo", JSON.stringify({ type: "static", photo: "attach://avatar" }));
     fd.append("avatar", new Blob([img], { type: "image/jpeg" }), "bot.jpg");
@@ -170,14 +171,18 @@ async function setup(req) {
   return out;
 }
 
+const tries = new Map();
 module.exports = async (req, res) => {
   res.setHeader("Cache-Control", "no-store");
-  if (!process.env.TG_BOT_TOKEN) { res.status(503).end(); return; }
-  if (req.method === "GET") {
-    const q = req.query || {};
-    if (q.setup && process.env.STATS_PASSWORD && eq(q.key || "", process.env.STATS_PASSWORD)) { res.status(200).json(await setup(req)); return; }
-    res.status(404).end(); return;
+  // «Подключить бота» в панели статистики: пароль идёт в заголовке, а не в адресе
+  if (req.method === "POST" && req.headers["x-stats-key"] !== undefined) {
+    const ip = String(req.headers["x-forwarded-for"] || "x").split(",")[0].trim(), tr = (tries.get(ip) || []).filter((t) => Date.now() - t < 900000);
+    if (tr.length >= 10) { res.status(429).json({ ok: false, error: "rate" }); return; }
+    if (!process.env.STATS_PASSWORD || !eq(req.headers["x-stats-key"], process.env.STATS_PASSWORD)) { tr.push(Date.now()); tries.set(ip, tr); res.status(401).json({ ok: false, error: "auth" }); return; }
+    if (!process.env.TG_BOT_TOKEN) { res.status(200).json({ ok: false, error: "no_token" }); return; }
+    res.status(200).json(await setup(req)); return;
   }
+  if (!process.env.TG_BOT_TOKEN) { res.status(503).end(); return; }
   if (req.method !== "POST" || !eq(req.headers["x-telegram-bot-api-secret-token"] || "", secret())) { res.status(401).end(); return; }
   let b = req.body; if (typeof b === "string") { try { b = JSON.parse(b); } catch (e) { b = {}; } }
   try { await onUpdate(b || {}); } catch (e) {}

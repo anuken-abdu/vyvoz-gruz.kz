@@ -50,12 +50,13 @@ h1,h2{font-family:Gh,Impact,sans-serif;font-weight:600;margin:0;letter-spacing:-
 @keyframes ping{0%{transform:scale(.4);opacity:1}100%{transform:scale(3.2);opacity:0}}
 @media(prefers-reduced-motion:reduce){.map .ping{animation:none;opacity:0}}
 .tgapp #out{display:none}
+.botm{background:#fff;border-left:6px solid var(--y);padding:16px 18px;margin:0 0 18px;font-size:16px}.botm a{font-weight:600;color:var(--ink)}.hd-in{flex-wrap:wrap}
 </style></head><body>
 <div id="login" class="login" hidden><h1>Статистика</h1><p>Вывоз Груз — посетители сайта</p>
 <form id="lf"><label for="pw" style="position:absolute;left:-999px">Пароль</label><input id="pw" type="password" placeholder="Пароль" autocomplete="current-password" required><button>Войти</button><div class="err" id="le"></div></form></div>
 <div id="app" hidden>
-<header class="hd"><div class="hd-in"><img src="/icon-192.png" alt="" width="44" height="44"><h1>Вывоз<i>Груз</i></h1><small id="upd"></small><button id="out" type="button">Выйти</button></div></header>
-<main class="w">
+<header class="hd"><div class="hd-in"><img src="/icon-192.png" alt="" width="44" height="44"><h1>Вывоз<i>Груз</i></h1><small id="upd"></small><button id="bot" type="button">Подключить бота</button><button id="out" type="button">Выйти</button></div></header>
+<main class="w"><p id="botm" class="botm" role="status" hidden></p>
 <div class="tabs" role="group" aria-label="Период"><button data-d="1">Сегодня</button><button data-d="7">7 дней</button><button data-d="30">30 дней</button><button data-d="90">90 дней</button></div>
 <div class="kpi" id="kpi"></div>
 <section class="card"><div class="rd-h"><h2>Радар</h2><b id="online"></b></div>
@@ -97,7 +98,7 @@ h1,h2{font-family:Gh,Impact,sans-serif;font-weight:600;margin:0;letter-spacing:-
   }
   function load() {
     document.querySelectorAll(".tabs button").forEach(function (b) { b.setAttribute("aria-pressed", +b.dataset.d === D ? "true" : "false"); });
-    fetch("https://vyvoz-gruz.vercel.app/api/stats/?days=" + D, { headers: HDR() }).then(function (r) {
+    fetch("/api/stats/?days=" + D, { headers: HDR() }).then(function (r) {
       if (r.status === 401) { if (TGI) { $("kpi").innerHTML = '<p class="empty">Этот Telegram не подключён к отчётам. Отправьте боту пароль от панели, затем откройте панель снова.</p>'; throw 0; } try { localStorage.removeItem("st4"); } catch (e) {} KEY = ""; show(true); throw 0; }
       return r.json();
     }).then(function (j) {
@@ -124,7 +125,7 @@ h1,h2{font-family:Gh,Impact,sans-serif;font-weight:600;margin:0;letter-spacing:-
   }
   function radar() {
     if (!KEY && !TGI) return;
-    fetch("https://vyvoz-gruz.vercel.app/api/stats/?live=1", { headers: HDR() }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
+    fetch("/api/stats/?live=1", { headers: HDR() }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
       if (!j) return;
       $("online").innerHTML = "За 5 минут: <i>" + (j.online || 0) + "</i>";
       var out = "", ping = "";
@@ -143,13 +144,25 @@ h1,h2{font-family:Gh,Impact,sans-serif;font-weight:600;margin:0;letter-spacing:-
   clearInterval(RT); RT = setInterval(function () { if (!document.hidden) radar(); }, 15000);
   $("lf").addEventListener("submit", function (e) {
     e.preventDefault(); KEY = $("pw").value.trim(); $("le").textContent = "";
-    fetch("https://vyvoz-gruz.vercel.app/api/stats/?days=1", { headers: HDR() }).then(function (r) {
+    fetch("/api/stats/?days=1", { headers: HDR() }).then(function (r) {
       if (r.status === 401) { $("le").textContent = "Неверный пароль"; return; }
       if (r.status === 429) { $("le").textContent = "Слишком много попыток, подождите 15 минут"; return; }
+      if (r.status === 503 && r.headers.get("content-type")) { return r.json().then(function (j) { if (j.error === "no_password") $("le").textContent = "В Vercel нет переменной STATS_PASSWORD. Добавьте её и нажмите Redeploy."; else ok(); }); }
+      ok();
+      function ok() {
       try { localStorage.setItem("st4", KEY); } catch (e2) {}
       show(false); load(); radar();
+      }
     });
   });
+  $("bot").addEventListener("click", function () {
+    var m = $("botm"), btn = $("bot"); m.hidden = false; m.textContent = "Подключаю бота…"; btn.disabled = true;
+    fetch("/api/tg/", { method: "POST", headers: { "x-stats-key": KEY } }).then(function (r) { return r.json(); }).then(function (j) {
+      if (j.ok && j.webhook) m.innerHTML = 'Бот подключён. Откройте <a href="https://t.me/' + esc(j.username) + '" target="_blank" rel="noopener">@' + esc(j.username) + "</a>, нажмите «Старт» и отправьте ему этот же пароль." + (j.db ? "" : " База ещё не подключена: без неё бот забудет вас после перезапуска.");
+      else m.textContent = { no_token: "В Vercel нет переменной TG_BOT_TOKEN. Добавьте её и нажмите Redeploy.", token: "Telegram не принял токен. Проверьте TG_BOT_TOKEN в Vercel: скопируйте его из @BotFather целиком.", auth: "Неверный пароль, войдите заново.", rate: "Слишком много попыток, подождите 15 минут." }[j.error] || "Не получилось подключить, попробуйте ещё раз.";
+    }).catch(function () { m.textContent = "Нет связи с сервером, попробуйте ещё раз."; }).then(function () { btn.disabled = false; });
+  });
+  if (/tgWebAppData/.test(location.hash + location.search)) $("bot").hidden = true;
   $("out").addEventListener("click", function () { try { localStorage.removeItem("st4"); } catch (e) {} KEY = ""; show(true); });
   document.querySelectorAll(".tabs button").forEach(function (b) { b.addEventListener("click", function () { D = +b.dataset.d; try { localStorage.setItem("st4d", D); } catch (e) {} load(); }); });
   function start() { if (TGI || KEY) { show(false); load(); radar(); } else show(true); }

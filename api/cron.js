@@ -28,7 +28,13 @@ module.exports = async (req, res) => {
   const q = req.query || {}, auth = String(req.headers.authorization || "");
   const okCron = process.env.CRON_SECRET && eq(auth, "Bearer " + process.env.CRON_SECRET);
   const okKey = process.env.STATS_PASSWORD && q.key && eq(q.key, process.env.STATS_PASSWORD);
-  if (!okCron && !okKey) { res.status(401).end(); return; }
+  // без CRON_SECRET: принимаем только запуск по расписанию Vercel и не чаще раза в день, чтобы посторонний не мог слать сообщения
+  let okDay = false;
+  if (!okCron && !okKey && !process.env.CRON_SECRET && /^vercel-cron/i.test(String(req.headers["user-agent"] || ""))) {
+    const k = await L.redis([["SET", "cron:" + L.day(0), 1, "NX", "EX", 172800]]);
+    okDay = Boolean(k && k[0] === "OK");
+  }
+  if (!okCron && !okKey && !okDay) { res.status(401).end(); return; }
   let w;
   try {
     const u = `https://api.open-meteo.com/v1/forecast?latitude=${LAT}&longitude=${LON}&timezone=Asia%2FAlmaty&forecast_days=1&daily=temperature_2m_max,temperature_2m_min,precipitation_sum,snowfall_sum,wind_gusts_10m_max,weather_code`;
@@ -57,7 +63,7 @@ module.exports = async (req, res) => {
     }
   }
   const out = { day: today, bad: j.bad, reasons: j.r, tmin: j.tmin, tmax: j.tmax, sent: 0 };
-  if (j.bad || q.force) {
+  if (j.bad || (q.force && okKey)) {
     const text = j.bad
       ? [`<b>Непогода сегодня: ${CITY}</b>`, "", ...j.r.map((x) => x[0].toUpperCase() + x.slice(1)), "",
          stat || "В такую погоду заказов на вывоз и перевозки бывает меньше: хороший день, чтобы напомнить о себе клиентам.",

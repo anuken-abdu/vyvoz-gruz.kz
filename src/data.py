@@ -4,7 +4,7 @@
 BRAND = "Вывоз Груз"
 DOMAIN = "vyvoz-gruz.kz"
 SITE = "https://vyvoz-gruz.kz"
-API = "https://vyvoz-gruz.vercel.app"
+API = ""   # свой домен: *.vercel.app открывается не у всех в Казахстане
 PHONE = "+7 708 825 56 90"
 PHONE_LOCAL = "8 708 825 56 90"
 TEL = "+77088255690"

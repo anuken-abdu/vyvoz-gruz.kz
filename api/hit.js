@@ -62,7 +62,7 @@ module.exports = async (req, res) => {
   let adN = 0, banned = false;
   if (aip && KVU && KVT) {
     const day0 = new Date().toLocaleDateString("sv-SE", { timeZone: "Asia/Almaty" });
-    const rr = await redis(isAd ? [["SISMEMBER", "ban", aip], ["INCR", "adip:" + day0 + ":" + aip], ["EXPIRE", "adip:" + day0 + ":" + aip, 172800]] : [["SISMEMBER", "ban", aip]]);
+    const rr = await redis(isAd ? [["SISMEMBER", "ban", aip], [t === "pv" ? "INCR" : "GET", "adip:" + day0 + ":" + aip], ["EXPIRE", "adip:" + day0 + ":" + aip, 172800]] : [["SISMEMBER", "ban", aip]]);
     if (rr) { banned = +rr[0] === 1; adN = isAd ? +rr[1] || 0 : 0; }
   }
   const lines = [
