@@ -137,7 +137,7 @@
   function esc(s) { return s.replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
   function linkify(s) {
     return esc(s).replace(/(\/(?:vyvoz-musora|gruzoperevozki|mezhgorod|rajony|sovety|voprosy|kontakty|prilozhenie)[a-z0-9\-\/]*)/g, function (u) { var n = (CFG.names || {})[u]; return '<a href="' + u + '">' + (n || u) + '</a>'; })
-      .replace(/(8 708 825 56 90)/g, '<a href="tel:' + CFG.tel + '" data-ev="call">$1</a>');
+      .replace(/(8 702 472 04 20)/g, '<a href="tel:' + CFG.tel + '" data-ev="call">$1</a>');
   }
   function add(role, text) {
     var m = document.createElement("div"); m.className = "msg " + (role === "u" ? "msg-u" : "msg-b");

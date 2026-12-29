@@ -30,7 +30,7 @@ nb = lambda t: re.sub(r"(?<![А-Яа-я])([А-Яа-я]{1,3}) ", "\\1\u00a0", t).
 def html(title, key):
     fs = 80 if len(title) <= 22 else 68 if len(title) <= 34 else 58
     return f"""<html><head><style>{CSS.replace('{fs}', str(fs))}</style></head><body><img class="p" src="data:image/webp;base64,{pic(key)}">
-<div class="b">{TRUCK}<div>Вывоз Груз</div></div><h1>{nb(title)}</h1><div class="t">8 708 825 56 90</div></body></html>"""
+<div class="b">{TRUCK}<div>Вывоз Груз</div></div><h1>{nb(title)}</h1><div class="t">8 702 472 04 20</div></body></html>"""
 async def main():
     og = json.loads((ROOT / "src/og_list.json").read_text("utf-8"))
     cache_f = OUT / ".cache.json"; cache = json.loads(cache_f.read_text()) if cache_f.exists() else {}
@@ -39,7 +39,7 @@ async def main():
         b = await p.chromium.launch(); pg = await b.new_page(viewport={"width": 1200, "height": 630})
         n = 0
         for url, (key, title) in og.items():
-            h = hashlib.md5((ih + "5" + key + title).encode()).hexdigest()
+            h = hashlib.md5((ih + "6" + key + title).encode()).hexdigest()
             if cache.get(key) == h and (OUT / f"{key}.jpg").exists(): continue
             await pg.set_content(html(title, key)); await pg.wait_for_timeout(80)
             await pg.screenshot(path=str(OUT / f"{key}.jpg"), type="jpeg", quality=86); cache[key] = h; n += 1
