@@ -128,7 +128,8 @@ def page(url, title, desc, body, cur="", ld=(), crumbs=None, og=None, og_title=N
     lds = [ORG] + list(ld)
     if crumbs: lds.append(ld_crumbs([("/", "Главная")] + crumbs))
     if url == "/": lds.append({"@context": "https://schema.org", "@type": "WebSite", "name": BRAND, "url": SITE + "/", "inLanguage": "ru"})
-    gtm = (f'<script async src="https://www.googletagmanager.com/gtm.js?id={GTM_ID}"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag("js",new Date());</script>') if GTM_ID else \
+    ga = f'gtag("config","{GA_ID}");' if GA_ID else ""
+    gtm = (f'<script async src="https://www.googletagmanager.com/gtm.js?id={GTM_ID}"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag("js",new Date());{ga}</script>') if GTM_ID else \
           (f'<script async src="https://www.googletagmanager.com/gtag/js?id={GADS_ID}"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments)}}gtag("js",new Date());gtag("config","{GADS_ID}");</script>' if GADS_ID else "")
     cr = ""
     if crumbs:
@@ -359,8 +360,8 @@ def build_misc():
     write("/kontakty/", page("/kontakty/", f"Контакты: вывоз мусора и грузоперевозки {CITY_IN} — {BRAND}", f"{BRAND}: {PHONE_LOCAL}, WhatsApp. Вывоз мусора и грузоперевозки {CITY_IN} и по Казахстану.", body, "/kontakty/", crumbs=[("/kontakty/", "Контакты")], og_title="Контакты"))
     S = [("Какие данные мы получаем", "Сайт не собирает персональные данные через формы. Конструктор заявки только составляет текст и открывает WhatsApp, на сервер ничего не отправляется. Если вы звоните или пишете в WhatsApp, мы видим номер телефона и ваши сообщения."),
          ("Зачем", "Чтобы связаться с вами, уточнить детали и выполнить заказ."),
-         ("Аналитика", "Сайт может использовать сервисы веб-аналитики, которые собирают обезличенные данные о посещениях и нажатиях."),
-         ("Передача третьим лицам", "Мы не передаём ваши данные третьим лицам, кроме случаев, предусмотренных законодательством Республики Казахстан."),
+         ("Аналитика", 'Сайт использует Google Аналитику и Google Рекламу. Они сохраняют в браузере файлы cookie и собирают обезличенные данные о посещениях и нажатиях. <a href="https://policies.google.com/technologies/partner-sites?hl=ru" target="_blank" rel="noopener">Как Google использует эти данные</a>. Файлы cookie можно отключить в настройках браузера.' if GA_ID else "Сайт может использовать сервисы веб-аналитики, которые собирают обезличенные данные о посещениях и нажатиях."),
+         ("Передача третьим лицам", ("Кроме описанных выше сервисов Google, мы не передаём ваши данные третьим лицам, за исключением случаев, предусмотренных законодательством Республики Казахстан." if GA_ID else "Мы не передаём ваши данные третьим лицам, кроме случаев, предусмотренных законодательством Республики Казахстан.")),
          ("Обращения", f"По вопросам обработки данных звоните или пишите: {PHONE_LOCAL}.")]
     body = f"""<section class="ph ph-s"><div class="wrap ph-in"><div class="ph-t"><!--CRUMBS--><h1>Политика конфиденциальности</h1><p class="lead">Как сайт {DOMAIN} обрабатывает данные посетителей.</p></div></div></section>
 <section class="sec"><div class="wrap prose">{"".join(f"<h2>{h}</h2><p>{t}</p>" for h, t in S)}</div></section>"""
@@ -443,5 +444,6 @@ if __name__ == "__main__":
     build_assets(); build_home(); build_services(); build_cars(); build_towns(); build_guides(); build_mezhgorod(); build_misc(); build_meta()
     import foto_tz
     (DIST / "foto").mkdir(); (DIST / "foto" / "index.html").write_text(foto_tz.render(), encoding="utf-8")
+    if GSC_FILE: (DIST / f"{GSC_FILE}.html").write_text(f"google-site-verification: {GSC_FILE}.html", encoding="utf-8")  # Search Console: не удалять
     (DIST / f"{INDEXNOW_KEY}.txt").write_text(INDEXNOW_KEY, encoding="utf-8")
     print("pages:", len(OG))
