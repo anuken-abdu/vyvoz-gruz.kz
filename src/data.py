@@ -21,9 +21,9 @@ INSTAGRAM_NICK = ""
 GTM_ID = "GTM-NMZK3NGQ"
 GA_ID = ""                 # Google Аналитика 4
 GSC_FILE = ""              # подтверждение Google Search Console
-GADS_ID = ""
-GADS_CALL_LABEL = ""
-GADS_WA_LABEL = ""
+GADS_ID = "AW-18669884710"
+GADS_CALL_LABEL = "WEMMCOKajdodEKaqv8ZF"
+GADS_WA_LABEL = "HAQECOWajdodEKaqv8ZF"
 DEV_NAME = "Anuken"
 DEV_URL = "https://wa.me/77074534518"
 
